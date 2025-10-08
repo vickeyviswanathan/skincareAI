@@ -214,6 +214,7 @@
         .btn--outline:hover { background: var(--color-secondary); }
         
         .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn--full-width { width: 100%; }
         
         /* Form elements */
         .form-control {
@@ -346,13 +347,77 @@
         .image-item.selected .image-overlay { opacity: 1; background: rgba(var(--color-tfs-green-500-rgb), 0.8); }
         
         /* Style Section */
-        .style-section { margin-bottom: var(--space-32); }
-        .style-selector-container { max-width: 800px; margin: 0 auto; }
-        .style-features { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-12); }
-        .style-features span { font-size: var(--font-size-sm); color: var(--color-success); font-weight: var(--font-weight-medium); }
+        .style-section { margin-bottom: var(--space-32); max-width: 800px; margin-left: auto; margin-right: auto;}
+        
+        /* Style Grid Container */
+        .style-grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-16);
+            margin-bottom: var(--space-24);
+        }
+         @media (max-width: 640px) {
+            .style-grid-container {
+                 grid-template-columns: 1fr;
+            }
+         }
+
+        /* Texture Enhancement Section */
+        .texture-enhancement-section {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--color-surface);
+            padding: var(--space-24);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+        }
+        .texture-enhancement-section h3 {
+            font-size: var(--font-size-xl);
+            text-align: left;
+            margin-bottom: var(--space-8);
+        }
+         .texture-enhancement-section p {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            text-align: left;
+            margin-bottom: var(--space-24);
+        }
+        .texture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: var(--space-12);
+        }
+        .texture-card {
+            background: var(--color-white);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-base);
+            padding: var(--space-12);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--duration-fast) ease-in-out;
+        }
+        .texture-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--color-primary);
+        }
+        .texture-card.selected {
+            border-color: var(--color-primary);
+            box-shadow: var(--focus-ring);
+            background: var(--color-bg-1);
+        }
+        .texture-card__icon {
+            font-size: 24px;
+            margin-bottom: var(--space-8);
+            display: block;
+        }
+        .texture-card__name {
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            color: var(--color-text);
+        }
         
         /* Customization Panel */
-        .customization-panel { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-24); margin-top: var(--space-24); }
+        .customization-panel { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-24); margin-top: var(--space-24); max-width: 800px; margin-left: auto; margin-right: auto;}
         .customization-panel summary { cursor: pointer; outline: none; display: block; }
         .customization-panel summary::-webkit-details-marker { display: none; }
         .customization-panel summary h3 { display: inline-block; margin: 0; font-size: var(--font-size-xl); color: var(--color-text); }
@@ -360,6 +425,16 @@
         .customization-panel[open] summary::after { transform: rotate(180deg); }
         
         .customization-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-16); }
+        .form-group.full-width { grid-column: 1 / -1; }
+        #benefitStylingContainer.full-width {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--space-16);
+            margin-top: -10px; /* Adjust spacing */
+            padding-top: var(--space-16);
+            border-top: 1px solid var(--color-border);
+        }
         
         /* Generation Progress */
         .generation-section { display: flex; align-items: center; justify-content: center; min-height: 60vh; }
@@ -517,7 +592,7 @@
             font-size: var(--font-size-xl);
         }
         #closeApiKeyModalBtn {
-             background: transparent;
+            background: transparent;
             border: none;
             cursor: pointer;
             padding: var(--space-4);
@@ -558,7 +633,7 @@
                             <span class="stat">✨ K-Beauty Approved</span>
                         </div>
                         <button id="settingsToggleBtn" aria-label="Settings">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
                         </button>
                     </div>
                 </div>
@@ -576,7 +651,7 @@
                     <div class="upload-area">
                         <div class="upload-tabs">
                             <button class="tab-btn active" data-tab="file-upload">Upload Files</button>
-                            
+                           
                         </div>
                         
                         <div class="tab-content">
@@ -616,67 +691,41 @@
 
                 <section class="style-section hidden" id="styleSection">
                     <div class="section-header">
-                        <h2>Step 2: Choose Your K-Beauty Vibe</h2>
-                        <p>Select the perfect aesthetic for your skincare or makeup product.</p>
+                        <h2>Step 2: Define Your Vibe</h2>
+                        <p>Select the core elements of your product shot. Choose "AI Generated" to let the AI decide.</p>
                     </div>
 
-                    <div class="style-selector-container">
+                    <div class="style-grid-container" id="styleSelectorContainer">
                         <div class="form-group">
-                            <label class="form-label" for="styleSelectDropdown">Choose a Preset Style</label>
-                            <select id="styleSelectDropdown" class="form-control"></select>
+                            <label class="form-label" for="sceneSelect">Scene & Environment</label>
+                            <select id="sceneSelect" class="form-control"></select>
                         </div>
-
-                        <div id="stylePreviewPanel" class="card" style="display: none; margin-top: 24px;">
-                            <div class="card__body">
-                                <h3 id="stylePreviewName" style="margin-bottom: 8px;"></h3>
-                                <p id="stylePreviewDescription" style="color: var(--color-text-secondary); margin: 0;"></p>
-                                <div id="stylePreviewFeatures" class="style-features"></div>
-                            </div>
+                        <div class="form-group">
+                            <label class="form-label" for="compositionSelect">Composition</label>
+                            <select id="compositionSelect" class="form-control"></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="lightingSelect">Lighting Style</label>
+                            <select id="lightingSelect" class="form-control"></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="moodSelect">Mood</label>
+                            <select id="moodSelect" class="form-control"></select>
                         </div>
                     </div>
-                                        
-                    <details class="customization-panel" id="customizationPanel" style="display: none;">
+
+                    <div class="texture-enhancement-section" id="textureSection">
+                        <h3>Enhance with Textures & Ingredients (Optional)</h3>
+                        <p>Add a specific material or ingredient focus to your scene.</p>
+                        <div class="texture-grid" id="textureGrid">
+                        </div>
+                    </div>
+                                            
+                    <details class="customization-panel" id="customizationPanel" open>
                         <summary>
-                            <h3>🎨 Customize & Generate</h3>
+                            <h3>🎨 Step 3: Customize & Generate</h3>
                         </summary>
                          <div class="customization-grid" style="margin-top: 20px;">
-                             <div class="form-group">
-                                 <label class="form-label">Background</label>
-                                 <select class="form-control" id="backgroundSelect">
-                                     <option value="clean white">Clean White</option>
-                                     <option value="white marble">White Marble</option>
-                                     <option value="light wood">Light Wood</option>
-                                     <option value="a textured linen fabric">Linen Fabric</option>
-                                     <option value="a rough concrete slab">Concrete Slab</option>
-                                     <option value="dark slate stone">Dark Slate Stone</option>
-                                     <option value="a bed of cherry blossom petals">Cherry Blossoms</option>
-                                     <option value="a gentle water surface">Water Surface</option>
-                                     <option value="a pile of crushed ice">Crushed Ice</option>
-                                     <option value="fine pink sand">Fine Pink Sand</option>
-                                     <option value="soft gold silk fabric">Gold Silk Fabric</option>
-                                     <option value="a bamboo mat">Bamboo Mat</option>
-                                     <option value="holographic foil">Holographic Foil</option>
-                                 </select>
-                             </div>
-                             
-                             <div class="form-group">
-                                 <label class="form-label">Lighting Setup</label>
-                                 <select class="form-control" id="lightingSelect">
-                                     <option value="soft and even">Soft & Even</option>
-                                     <option value="bright, natural sunlight">Natural Sunlight</option>
-                                     <option value="dappled light through leaves">Dappled Light</option>
-                                     <option value="a soft backlit glow">Backlit Glow</option>
-                                     <option value="a professional studio ring light">Studio Ring Light</option>
-                                     <option value="dramatic side lighting">Dramatic Side Light</option>
-                                     <option value="gentle morning window light">Morning Window Light</option>
-                                     <option value="hard direct flash with sharp shadows">Hard Direct Flash</option>
-                                     <option value="cool blue hour twilight">Blue Hour Twilight</option>
-                                     <option value="warm candlelight">Warm Candlelight</option>
-                                     <option value="vibrant neon glow">Vibrant Neon Glow</option>
-                                     <option value="light projected through a prism">Prism / Projector Light</option>
-                                 </select>
-                             </div>
-                             
                              <div class="form-group">
                                  <label class="form-label">Format</label>
                                  <select class="form-control" id="formatSelect">
@@ -687,16 +736,57 @@
                              </div>
 
                              <div class="form-group">
-                                <label class="form-label">Human Model</label>
-                                <select class="form-control" id="modelSelect">
-                                    <option value="none" selected>No Model</option>
-                                    <option value="hand">Model's Hand (Indian)</option>
-                                    <option value="20s">Indian Female (20s)</option>
-                                    <option value="30s">Indian Female (30s)</option>
-                                    <option value="40s">Indian Female (40s+)</option>
-                                </select>
-                            </div>
-                         </div>
+                                 <label class="form-label">Human Model</label>
+                                 <select class="form-control" id="modelTypeSelect">
+                                     <option value="none" selected>No Model</option>
+                                     <option value="hand_indian">Model's Hand (Indian)</option>
+                                     <option value="hand_korean">Model's Hand (Korean)</option>
+                                     <option value="indian_female">Indian Female</option>
+                                     <option value="indian_male">Indian Male</option>
+                                     <option value="korean_female">Korean Female</option>
+                                     <option value="korean_male">Korean Male</option>
+                                 </select>
+                             </div>
+                             <div class="form-group hidden" id="ageInputContainer">
+                                 <label class="form-label" for="modelAgeInput">Model's Approximate Age</label>
+                                 <input type="number" id="modelAgeInput" class="form-control" placeholder="e.g., 25" min="18" max="70">
+                             </div>
+                             <div class="form-group full-width">
+                                 <label class="form-label" for="productBenefitsInput">Benefits to Add on Image (Optional)</label>
+                                 <textarea id="productBenefitsInput" class="form-control" rows="2" placeholder="e.g., Deeply hydrating, Reduces redness, Evens skin tone"></textarea>
+                             </div>
+                             <div id="benefitStylingContainer" class="hidden full-width">
+                                 <div class="form-group">
+                                     <label class="form-label">Text Color</label>
+                                     <select id="benefitColorSelect" class="form-control">
+                                         <option value="automatic" selected>Automatic</option>
+                                         <option value="white">White</option>
+                                         <option value="black">Black</option>
+                                         <option value="soft gold">Soft Gold</option>
+                                         <option value="The Face Shop brand green">Brand Green</option>
+                                     </select>
+                                 </div>
+                                 <div class="form-group">
+                                     <label class="form-label">Font Style</label>
+                                     <select id="benefitFontSelect" class="form-control">
+                                        <option value="automatic" selected>Automatic</option>
+                                        <option value="elegant serif">Elegant Serif</option>
+                                        <option value="modern sans-serif">Modern Sans-Serif</option>
+                                        <option value="playful script">Playful Script</option>
+                                        <option value="minimalist thin">Minimalist Thin</option>
+                                     </select>
+                                 </div>
+                                 <div class="form-group">
+                                     <label class="form-label">Font Size</label>
+                                     <select id="benefitFontSizeSelect" class="form-control">
+                                        <option value="automatic" selected>Automatic</option>
+                                        <option value="small">Small</option>
+                                        <option value="medium">Medium</option>
+                                        <option value="large">Large</option>
+                                     </select>
+                                 </div>
+                             </div>
+                       </div>
                         <button class="btn btn--primary btn--full-width" id="generateBtn" style="margin-top: 16px;">
                             🌿 Generate K-Beauty Content
                         </button>
@@ -746,15 +836,15 @@
                             </div>
 
                              <div class="marketing-copy prompt-editor">
-                                <h3>Tweak Your Prompt</h3>
-                                <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: 12px;">
-                                    Edit the prompt below and regenerate the image to fine-tune your result.
-                                </p>
-                                <textarea class="form-control copy-textarea" id="promptTextarea" rows="5"></textarea>
-                                <button class="btn btn--secondary" id="regenerateBtn" style="margin-top: 12px; width: 100%;">
-                                    🎨 Regenerate Image
-                                </button>
-                            </div>
+                                 <h3>Tweak Your Prompt</h3>
+                                 <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: 12px;">
+                                     Edit the prompt below and regenerate the image to fine-tune your result.
+                                 </p>
+                                 <textarea class="form-control copy-textarea" id="promptTextarea" rows="5"></textarea>
+                                 <button class="btn btn--secondary" id="regenerateBtn" style="margin-top: 12px; width: 100%;">
+                                     🎨 Regenerate Image
+                                 </button>
+                             </div>
                             
                             <div class="export-options">
                                 <h3>Export Options</h3>
@@ -785,14 +875,14 @@
                 <div class="modal-header">
                     <h3>API Key Required</h3>
                     <button id="closeApiKeyModalBtn" aria-label="Close">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                     </button>
                 </div>
                 <div class="form-group">
                     <label class="form-label" for="apiKeyInput">Enter your Google AI API Key to start.</label>
                     <div class="api-key-input-container">
                          <span class="icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                          </span>
                         <input type="password" id="apiKeyInput" class="form-control" placeholder="Your Google AI API Key">
                     </div>
@@ -808,97 +898,81 @@
             constructor() {
                 this.currentStep = 'upload';
                 this.selectedImages = [];
-                this.selectedStyle = null;
+                this.selectedTexture = null;
                 this.apiKey = null;
                 this.generatedImageUrl = null;
                 this.lastUsedPrompt = '';
+                
+                this.styleSelections = {
+                    scene: 'automatic',
+                    composition: 'automatic',
+                    lighting: 'automatic',
+                    mood: 'automatic'
+                };
+
                 this.customization = {
-                    background: 'clean white',
-                    lighting: 'soft and even',
                     format: '4:5',
-                    model: 'none'
+                    modelType: 'none',
+                    modelAge: ''
                 };
                 
                 this.photographyStyles = {
-                    // Category: Minimal
-                    minimal: { name: "Clean & Minimal", description: "Pristine white marble background with soft shadows, ultra clean look.", features: ["✓ Focus on Texture", "✓ Neutral Backgrounds", "✓ Elegant & Modern"], category: 'minimal', keywords: 'clean, minimal, white, marble, soft shadows, texture, modern', prompt: "Create an ultra-clean product shot on a pristine white marble background. Use soft, diffused lighting to create gentle shadows that accentuate the product's form and texture. The overall aesthetic should be modern, sophisticated, and uncluttered. Do not include any text in the image." },
-                    'ice-crystal': { name: "Ice Crystal", description: "Cool blues and crystalline textures with a minimalist, cooling feel.", features: ["✓ Refreshing & Cooling", "✓ Cool Blue Tones", "✓ Crystalline Textures"], category: 'minimal', keywords: 'ice, crystal, cool, blue, refreshing, minimalist, clean, cooling', prompt: "A minimalist product shot with a cooling feel. Use cool blue tones and crystalline or frosted textures to create a refreshing, crisp aesthetic. Do not include any text in the image." },
-                    'shadow-play': { name: "Shadow Play", description: "Minimalist composition with dramatic, hard-edged shadows from natural elements.", features: ["✓ High Contrast", "✓ Architectural Shadows", "✓ Bold & Graphic"], category: 'minimal', keywords: 'shadow, contrast, architectural, graphic, bold', prompt: "Create a minimalist product shot featuring dramatic, hard-edged shadows cast from natural elements like palm leaves or window blinds. The composition should be bold, graphic, and high-contrast. Do not include any text in the image." },
-                    monochromatic: { name: "Monochromatic", description: "A single color family dominates the scene, creating a powerful, cohesive look.", features: ["✓ Tonal Variation", "✓ Sophisticated", "✓ Artistically Focused"], category: 'minimal', keywords: 'monochrome, tonal, single color, cohesive, artistic', prompt: "Compose a sophisticated shot where the entire scene—background, props, and lighting—adheres to a single color family (e.g., shades of beige). This creates a powerful, cohesive, and artistic look. Do not include any text in the image." },
-                    'concrete-steel': { name: "Concrete & Steel", description: "An industrial, urban aesthetic with rough concrete textures and metallic details.", features: ["✓ Urban & Edgy", "✓ Textured Surfaces", "✓ Modern & Strong"], category: 'minimal', keywords: 'industrial, urban, edgy, texture, modern', prompt: "An industrial-chic product shot on a rough concrete surface with brushed steel accents. The aesthetic is modern, strong, and edgy, perfect for gender-neutral or 'clean science' products. Do not include any text in the image." },
-                    'paper-art': { name: "Paper Art", description: "Product set against a background of crafted, layered paper art for a unique look.", features: ["✓ Artistic & Crafted", "✓ Textural Depth", "✓ Unique & Creative"], category: 'minimal', keywords: 'paper art, craft, texture, creative, unique', prompt: "A unique and creative shot where the product is the centerpiece of an intricate, layered paper art installation. The play of light and shadow on the paper creates depth and texture. Do not include any text in the image." },
-
-                    // Category: Natural
-                    natural: { name: "Natural Ingredients", description: "Showcase your product with botanical elements and organic textures.", features: ["✓ Ingredient Focused", "✓ Soft, Natural Light", "✓ Earthy & Authentic"], category: 'natural', keywords: 'ingredients, botanical, organic, earthy, authentic, leaves, flowers', prompt: "Showcase the product alongside its key botanical elements (like green tea leaves or flower petals). The setting should feel authentic and organic, with natural textures and soft, natural light, emphasizing the product's connection to nature. Do not include any text in the image." },
-                    dewy: { name: "Dewy & Fresh", description: "Create a fresh, hydrating vibe with water droplets and a 'glass skin' effect.", features: ["✓ Water Splashes & Droplets", "✓ 'Glass Skin' Effect", "✓ Hydrating & Refreshing"], category: 'natural', keywords: 'dewy, fresh, water, droplets, glass skin, hydrating, wet', prompt: "Create a scene with a 'glass skin' effect, featuring water droplets, splashes, or a glossy, wet surface. The lighting should be bright and clean, enhancing the sense of moisture and refreshment. The overall vibe is dewy, clean, and invigorating. Do not include any text in the image." },
-                    eco: { name: "Eco Sustainable", description: "Highlight sustainable packaging with natural wood and recycled materials.", features: ["✓ Sustainable Materials", "✓ Recycled Paper Textures", "✓ Clean & Responsible"], category: 'natural', keywords: 'eco, sustainable, wood, recycled, linen, clean beauty, earth', prompt: "Present the product with sustainable materials like natural wood, recycled paper, or linen cloth. The color palette should be earthy and muted. The image should convey a sense of responsibility, cleanliness, and natural origins. Do not include any text in the image." },
-                    'botanical-garden': { name: "Botanical Garden", description: "Lush greenery and a fresh garden background for an organic look.", features: ["✓ Lush & Organic", "✓ Fresh Greenery", "✓ Natural Garden Setting"], category: 'natural', keywords: 'botanical, garden, lush, greenery, fresh, organic, outdoors', prompt: "Place the product in a lush, fresh botanical garden setting. The background should be filled with vibrant greenery and flowers, creating a fresh and organic look. Do not include any text in the image." },
-                    'sunset-glow': { name: "Sunset Glow", description: "Warm golden hour lighting with soft peach and orange tones.", features: ["✓ Golden Hour Light", "✓ Warm Peach-Orange Tones", "✓ Soft & Romantic"], category: 'natural', keywords: 'sunset, glow, warm, golden hour, peach, orange, romantic, soft', prompt: "A beautiful product shot in warm, golden hour lighting. The scene should be bathed in the soft peach and orange tones of a sunset, creating a warm and romantic feel. Do not include any text in the image." },
-                    'forest-floor': { name: "Forest Floor", description: "Product nestled amongst moss, fallen leaves, and rich earth for a deep nature vibe.", features: ["✓ Deeply Earthy", "✓ Rich Textures", "✓ Grounded & Natural"], category: 'natural', keywords: 'forest, moss, earth, wood, deep nature', prompt: "Place the product on a rich, textured forest floor, nestled amongst damp moss, fallen leaves, and dark soil. The lighting should be dappled, as if filtering through a dense canopy. Do not include any text in the image." },
-                    'desert-sands': { name: "Desert Sands", description: "Warm, fine sand dunes with a focus on texture and golden, arid light.", features: ["✓ Warm & Golden", "✓ Minimal & Expansive", "✓ Natural Textures"], category: 'natural', keywords: 'desert, sand, dune, arid, warm, golden', prompt: "A minimalist shot of the product on a wave-like dune of fine, warm-colored sand. Use golden, late-afternoon sunlight to create long, soft shadows, emphasizing the texture of the sand. Do not include any text in the image." },
-                    'ocean-mist': { name: "Ocean Mist", description: "Cool, misty atmosphere with sea-worn pebbles and soft, diffused light.", features: ["✓ Refreshing & Cool", "✓ Coastal Vibe", "✓ Soft & Serene"], category: 'natural', keywords: 'ocean, mist, coastal, sea, pebbles, serene', prompt: "A refreshing scene on a misty shoreline, with the product resting on smooth, wet sea-worn pebbles. The atmosphere is cool, serene, and hydrating, with soft, diffused light. Do not include any text in theimage." },
-                    'soothing-spa': { name: "Soothing Spa", description: "A tranquil spa setting with folded towels, orchids, and a sense of calm.", features: ["✓ Calming & Relaxing", "✓ Clean & Pure", "✓ Professional & Serene"], category: 'natural', keywords: 'spa, tranquil, calm, relax, serene, pure', prompt: "A serene spa environment. Place the product with neatly folded white towels, a delicate orchid, and perhaps some steam to evoke a sense of professional calm and purity. Do not include any text in the image." },
-                    'autumn-warmth': { name: "Autumn Warmth", description: "Cozy autumn scene with warm tones, soft knits, and seasonal elements.", features: ["✓ Cozy & Warm", "✓ Seasonal & Comforting", "✓ Rich Color Palette"], category: 'natural', keywords: 'autumn, fall, cozy, warm, seasonal, comforting', prompt: "A cozy autumn scene. Place the product amongst soft knitted textures, dried leaves, and other seasonal elements. The color palette should be warm, with deep oranges, reds, and browns. Do not include any text in the image." },
-
-                    // NEW Category: Texture & Ingredient
-                    'creamy-swirl': { name: "Creamy Swirl", description: "A macro shot showing the product as part of a rich, creamy swirl or texture.", features: ["✓ Highlights Creaminess", "✓ Visually Satisfying", "✓ Texture-Forward"], category: 'texture', keywords: 'cream, creamy, texture, swirl, macro, satisfying', prompt: "Create a visually satisfying macro photograph. The product is seamlessly integrated into a rich, luscious swirl of cream, highlighting its smooth and hydrating texture. The focus is entirely on the satisfying visual of the product's consistency. Do not include any text in the image." },
-                    'gel-texture': { name: "Gel Texture", description: "A clean, clinical shot showcasing the product's clear, transparent gel texture.", features: ["✓ Highlights Clarity", "✓ Refreshing & Light", "✓ Clinical Aesthetic"], category: 'texture', keywords: 'gel, clear, transparent, texture, water, hydrating', prompt: "Create a clean, minimalist macro shot focusing on the product's transparent gel texture. Show a dollop of the clear gel on a glass surface, with lighting that emphasizes its clarity, purity, and light-refracting properties. The feel should be refreshing and clinical. Do not include any text in the image." },
-                    'glossy-shine': { name: "Glossy Shine", description: "An ultra-glossy scene, perfect for lip products or highlighting serums.", features: ["✓ High-Shine Finish", "✓ Reflective Surfaces", "✓ Modern & Glam"], category: 'texture', keywords: 'gloss, glossy, shine, wet look, high shine, glam', prompt: "Design an ultra-glossy product shot. The product is surrounded by or resting on a highly reflective, liquid-like surface that creates a 'wet look'. Use focused lighting to create bright, sharp highlights, emphasizing a glamorous, high-shine finish. Do not include any text in the image." },
-                    'rice-water': { name: "Rice Water", description: "A serene setting with milky rice water and grains of rice to highlight the key ingredient.", features: ["✓ Brightening & Pure", "✓ Ingredient Focused", "✓ Calm & Minimal"], category: 'texture', keywords: 'rice water, rice, bright, pure, milky, serene', prompt: "A calm and serene scene that highlights rice water as a key ingredient. The product sits in or beside a shallow bowl of milky-white rice water, with a few perfect grains of white rice scattered nearby. The aesthetic is pure, bright, and clean. Do not include any text in the image." },
-                    'jeju-volcanic': { name: "Jeju Volcanic Clay", description: "A dark, moody shot with textured volcanic clay or charcoal.", features: ["✓ Purifying & Detoxifying", "✓ Rich, Dark Textures", "✓ Earthy & Powerful"], category: 'texture', keywords: 'jeju, volcanic, clay, charcoal, purifying, detox, texture', prompt: "Create a powerful, earthy product shot featuring Jeju volcanic clay. The product is placed on a textured surface of dark, wet volcanic clay or charcoal. The lighting should be dramatic and moody to emphasize the purifying and detoxifying properties. Do not include any text in the image." },
-                    ginseng: { name: "Ginseng Root", description: "An elegant, warm composition featuring the product with whole or sliced ginseng root.", features: ["✓ Anti-Aging & Vitality", "✓ Warm, Earthy Tones", "✓ Luxurious & Traditional"], category: 'texture', keywords: 'ginseng, root, traditional, vitality, anti-aging, luxury', prompt: "An elegant and luxurious shot that showcases ginseng as a premium ingredient. The product is artfully arranged with a beautiful, gnarled ginseng root on a dark, sophisticated background. Use warm, soft lighting to create a feeling of vitality and timeless wisdom. Do not include any text in the image." },
-                    'cherry-blossom': { name: "Cherry Blossom", description: "A soft, delicate spring scene with floating cherry blossom petals.", features: ["✓ Delicate & Romantic", "✓ Soft Pink Hues", "✓ Fresh & Youthful"], category: 'texture', keywords: 'cherry blossom, sakura, spring, pink, delicate, romantic', prompt: "A delicate and romantic spring-themed shot. The product is surrounded by soft, pink cherry blossom petals, some gently floating in the air or on a surface. The lighting is bright and airy, evoking a fresh, youthful feeling. Do not include any text in the image." },
-                    'cloud-skin': { name: "Cloud Skin", description: "A soft-focus, dreamy aesthetic with a matte, cloud-like texture.", features: ["✓ Soft-Focus & Dreamy", "✓ Matte Finish", "✓ Ethereal & Gentle"], category: 'texture', keywords: 'cloud skin, matte, soft, dreamy, ethereal, fluffy', prompt: "Create a dreamy, ethereal scene inspired by the 'cloud skin' trend. The product is nestled in a soft, fluffy, cloud-like texture. Use diffused, soft-focus lighting to create a gentle, matte, and heavenly aesthetic. Do not include any text in the image." },
-                    hanbok: { name: "Hanbok Inspired", description: "An elegant composition inspired by the colors and fabrics of Korean hanbok.", features: ["✓ Elegant & Cultural", "✓ Rich Color Palette", "✓ Traditional Beauty"], category: 'texture', keywords: 'hanbok, korean, traditional, silk, elegant, cultural', prompt: "An elegant composition inspired by the beauty of traditional Korean hanbok. The product is placed on or beside luxurious, flowing silk fabrics in a color palette reminiscent of classic hanbok designs (e.g., soft pastels with a bold accent color). The scene should feel graceful and culturally rich. Do not include any text in the image." },
-                    
-                    // Category: Luxury
-                    'luxury-gold': { name: "Luxury Gold", description: "Premium gold accents and elegant lighting for a high-end feel.", features: ["✓ Opulent & Sophisticated", "✓ Premium Gold Accents", "✓ High-End Aesthetic"], category: 'luxury', keywords: 'luxury, gold, premium, elegant, accents, high-end, opulent', prompt: "A premium and luxurious product photograph. The scene features elegant gold accents, textures, or lighting. The overall feel is high-end, sophisticated, and opulent. Do not include any text in the image." },
-                    'glass-studio': { name: "Glass Studio", description: "Transparent surfaces with controlled studio lighting for a high-end feel.", features: ["✓ High-End & Clean", "✓ Transparent/Glass Surfaces", "✓ Professional Studio Light"], category: 'luxury', keywords: 'glass, studio, transparent, high-end, clean, luxury, controlled light', prompt: "A high-end, clean product shot using transparent or frosted glass surfaces. Use controlled studio lighting to create beautiful reflections and refractions, highlighting the product's premium quality. Do not include any text in the image." },
-                    'marble-luxury': { name: "Marble Luxury", description: "Elegant marble veining textures with a luxurious spa atmosphere.", features: ["✓ Elegant Spa Vibe", "✓ Marble Veining Textures", "✓ Luxurious & Serene"], category: 'luxury', keywords: 'marble, luxury, spa, elegant, serene, stone, texture, high-end', prompt: "An elegant product shot featuring luxurious marble veining textures. The atmosphere should be serene and sophisticated, like a high-end spa. Do not include any text in the image." },
-                    'rose-gold-glam': { name: "Rose Gold Glam", description: "Warm rose gold metallic accents for a glamorous and premium feel.", features: ["✓ Glamorous & Chic", "✓ Rose Gold Accents", "✓ Premium & Trendy"], category: 'luxury', keywords: 'rose gold, glam, glamorous, chic, trendy, premium, metallic', prompt: "A glamorous and chic product shot featuring warm rose gold metallic accents and surfaces. The feel should be trendy, premium, and highly aspirational. Do not include any text in the image." },
-                    'art-deco-glam': { name: "Art Deco Glam", description: "Geometric patterns, brass accents, and a touch of 1920s glamour.", features: ["✓ Geometric & Bold", "✓ Vintage Glamour", "✓ Highly Stylized"], category: 'luxury', keywords: 'art deco, 1920s, geometric, brass, gold, glamour', prompt: "An opulent scene inspired by Art Deco design. Use bold geometric patterns, polished brass or gold accents, and a luxurious color palette like black, gold, and emerald green. Do not include any text in the image." },
-                    'velvet-silk': { name: "Velvet & Silk", description: "Rich, tactile fabrics like velvet and silk create a sensuous, premium background.", features: ["✓ Rich & Tactile", "✓ Sensuous Draping", "✓ Opulent & Soft"], category: 'luxury', keywords: 'velvet, silk, fabric, texture, opulent, sensuous', prompt: "Create a sensuous and tactile image by placing the product on rich, draped fabrics like deep-colored velvet or shimmering silk. The lighting should be soft to highlight the lush textures. Do not include any text in the image." },
-                    'diamond-dust': { name: "Diamond Dust", description: "A magical scene with shimmering particles and a sparkling, high-end finish.", features: ["✓ Sparkling & Magical", "✓ Bright & Shimmering", "✓ Celebratory"], category: 'luxury', keywords: 'diamond, sparkle, shimmer, bright, magical, celebratory', prompt: "A magical, celebratory shot with the product surrounded by a delicate dusting of shimmering, diamond-like glitter or particles. Use bright, focused light to make the scene sparkle. Do not include any text in the image." },
-                    'tech-future': { name: "Tech Future", description: "Sleek, futuristic lab setting that highlights the science behind the product.", features: ["✓ Scientific & Innovative", "✓ Clean & Clinical", "✓ High-Tech Aesthetic"], category: 'luxury', keywords: 'tech, science, futuristic, lab, clinical, innovative', prompt: "A sleek, futuristic laboratory setting. Use clean lines, frosted glass, and cool, clinical lighting to highlight the scientific innovation and efficacy of the product. Do not include any text in the image." },
-                    
-                    // Category: Trendy
-                    'gradient-dreamy': { name: "Gradient Dreamy", description: "Soft color gradients and dreamy, ethereal vibes for a magical look.", features: ["✓ Ethereal & Magical", "✓ Soft Color Gradients", "✓ Modern & Trendy"], category: 'trendy', keywords: 'gradient, dreamy, ethereal, soft, pastel, magical, modern', prompt: "A dreamy, ethereal product shot featuring soft color gradients in the background. The mood is magical and gentle, with a modern, trendy aesthetic. Do not include any text in the image." },
-                    'neon-modern': { name: "Neon Modern", description: "Vibrant neon colors with a futuristic and energetic feel.", features: ["✓ Energetic & Futuristic", "✓ Vibrant Neon Colors", "✓ Bold & Eye-Catching"], category: 'trendy', keywords: 'neon, modern, futuristic, vibrant, bold, electric, bright', prompt: "A vibrant, futuristic product shot with bold neon lighting and colors. The feel is energetic, modern, and eye-catching. Do not include any text in the image." },
-                    'vintage-retro': { name: "Vintage Retro", description: "A film photography aesthetic with retro colors and a nostalgic vibe.", features: ["✓ Nostalgic & Warm", "✓ Film Photography Look", "✓ Retro Color Palette"], category: 'trendy', keywords: 'vintage, retro, film, nostalgic, warm, 70s, 80s, grain', prompt: "A nostalgic product shot with a film photography aesthetic. Use warm, retro colors and add a subtle film grain effect. The vibe is warm, authentic, and reminiscent of vintage ads. Do not include any text in the image." },
-                    ugc: { name: "UGC Fan Fave", description: "Authentic, user-generated style that builds trust and community.", features: ["✓ Relatable & Real", "✓ Lifestyle Setting", "✓ Builds Social Proof"], category: 'trendy', keywords: 'ugc, user generated, authentic, real, lifestyle, shelfie', prompt: "Create an authentic, realistic user-generated content (UGC) style photograph. The product is shown in a natural, everyday setting like a bathroom counter or held in a hand. The lighting should look natural (e.g., window light) and not overly polished like a studio shot. The composition should feel spontaneous and genuine. Do not include any text in the image." },
-                    kbeauty: { name: "Pastel K-Beauty", description: "A playful and trendy aesthetic with soft pastels and fun compositions.", features: ["✓ Pastel Colors", "✓ Playful Compositions", "✓ Trendy & Youthful"], category: 'trendy', keywords: 'k-beauty, pastel, playful, trendy, fun, youthful, korean', prompt: "Design a trendy and playful K-Beauty themed photograph. Use a soft pastel color palette with fun, geometric shapes or props. The composition should be creative and eye-catching, with a youthful, energetic mood. Do not include any text in the image." },
-                    'y2k-aesthetic': { name: "Y2K Aesthetic", description: "Cyber-inspired visuals with iridescent materials, pastels, and a retro-futuristic feel.", features: ["✓ Retro-Futuristic", "✓ Iridescent & Shiny", "✓ Playful & Nostalgic"], category: 'trendy', keywords: 'y2k, 2000s, retro, futuristic, iridescent, cyber', prompt: "A retro-futuristic scene inspired by the Y2K era. Use iridescent surfaces, pastel and metallic colors, and playful, bubbly shapes. The vibe is nostalgic, cyber-inspired, and fun. Do not include any text in the image." },
-                    cottagecore: { name: "Cottagecore", description: "A romantic, pastoral scene with wildflowers, picnics, and a dreamy, nostalgic feel.", features: ["✓ Whimsical & Romantic", "✓ Pastoral & Simple", "✓ Nostalgic & Gentle"], category: 'trendy', keywords: 'cottagecore, pastoral, rustic, romantic, whimsical, wildflowers', prompt: "A whimsical, romantic scene with a rustic, countryside feel. Place the product on a checkered picnic blanket with wildflowers, fresh fruit, and warm, sunny lighting. Do not include any text in the image." },
-                    'dark-academia': { name: "Dark Academia", description: "A moody, scholarly vibe with dark wood, old books, and warm, low lighting.", features: ["✓ Moody & Intellectual", "✓ Rich, Dark Tones", "✓ Classic & Timeless"], category: 'trendy', keywords: 'dark academia, moody, intellectual, classic, scholarly, vintage', prompt: "A moody, scholarly aesthetic. The product is placed on a dark wood desk alongside old books, a fountain pen, and perhaps a lit candle. The lighting is warm and low, creating an intellectual and timeless vibe. Do not include any text in the image." },
-                    'gothic-romance': { name: "Gothic Romance", description: "A dark, moody aesthetic with deep reds, velvet, and a hint of romantic decay.", features: ["✓ Dark & Moody", "✓ Romantic & Dramatic", "✓ Richly Detailed"], category: 'trendy', keywords: 'gothic, romance, dark, moody, dramatic, rich', prompt: "A dark and dramatic scene with a Gothic Romance feel. Use rich textures like dark velvet, deep red roses, and ornate, vintage silver props. The lighting should be moody and atmospheric. Do not include any text in the image." },
-                    'candy-pop': { name: "Candy Pop", description: "Fun, bright, and playful scene inspired by colorful candy and pop art.", features: ["✓ Fun & Energetic", "✓ Bold, Saturated Colors", "✓ Youthful & Playful"], category: 'trendy', keywords: 'candy, pop art, playful, bright, bold, energetic', prompt: "A fun, high-energy shot inspired by pop art and colorful candy. Use bold, saturated colors, hard lighting, and playful compositions. The vibe is youthful, energetic, and eye-catching. Do not include any text in the image." },
-
-                    // Category: Marketing
-                    benefits: { name: "Benefit Focused", description: "Clearly communicates product advantages with text overlays.", features: ["✓ Highlights Key Benefits", "✓ Benefit Text on Image", "✓ Drives Conversions"], category: 'marketing', keywords: 'benefits, text, overlay, conversion, features, results', prompt: "Create a compelling product photograph in a clean, appealing setting. CRITICAL: Superimpose clean, elegant text overlays directly onto the image that highlight 2-3 key benefits, for example: 'Hydrates Skin', 'Brightens Complexion', 'Reduces Pores'. The text should be easily readable and well-integrated into the composition." },
-                    ingredients: { name: "Ingredient Spotlight", description: "Visually connects the product to its key natural ingredients.", features: ["✓ Ingredient Text on Image", "✓ Macro & Detail Shots", "✓ Educates Customers"], category: 'marketing', keywords: 'ingredients, text, overlay, educational, science, key', prompt: "Create an educational product photograph showing the product with its key ingredients (e.g., a sprig of green tea). CRITICAL: Superimpose clean, minimalist text labels pointing to or listing the key ingredients, for example: 'Green Tea Extract', 'Niacinamide'. The image should look premium and informative." },
-                    'ad-copy': { name: "Ad Copy Ready", description: "Compelling visuals paired with a direct call-to-action on the image.", features: ["✓ Strong Call-to-Action", "✓ Bold Text on Image", "✓ Performance Marketing"], category: 'marketing', keywords: 'ad, copy, cta, call to action, headline, marketing, bold text', prompt: "Create a high-impact advertisement-style product photograph. The image should be visually striking. CRITICAL: Superimpose a bold, concise headline and a call-to-action (CTA) directly onto the image. For example, Headline: 'Your Daily Glow Up' and CTA: 'Shop Now'. The text should be prominent and designed to drive clicks." },
-                    'product-smear': { name: "Product Smear", description: "Artful smears and swatches of the product texture on a clean surface.", features: ["✓ Texture-Forward", "✓ Visually Satisfying", "✓ Shows Product in Use"], category: 'marketing', keywords: 'smear, swatch, texture, satisfying, clinical', prompt: "An artful, satisfying smear or swatch of the product's texture on a clean, contrasting surface. This macro shot highlights the feel and consistency of the formula. Do not include any text in the image." },
-                    'flat-lay': { name: "Flat Lay", description: "A top-down, organized arrangement of the product with complementary props.", features: ["✓ Organized & Clean", "✓ Storytelling Props", "✓ Popular on Social Media"], category: 'marketing', keywords: 'flat lay, top down, organized, props, editorial', prompt: "A carefully arranged top-down 'flat lay' composition. The product is the hero, surrounded by thematic props that tell a story (e.g., a silk eye mask, a journal, a cup of tea). Do not include any text in the image." },
-                    shelfie: { name: "Shelfie", description: "Product placed naturally on a stylish bathroom or vanity shelf with other items.", features: ["✓ Aspirational & Real", "✓ Contextualizes Product", "✓ Lifestyle Focused"], category: 'marketing', keywords: 'shelfie, lifestyle, aspirational, context, real', prompt: "An aspirational 'shelfie' scene. The product is placed artfully on a stylish bathroom or vanity shelf alongside other chic, curated items, giving it real-world context. Do not include any text in the image." },
-                    
-                    // Category: Gourmand
-                    'coffee-cream': { name: "Coffee & Cream", description: "Warm, inviting tones of coffee and cream swirls, perfect for rich formulations.", features: ["✓ Warm & Comforting", "✓ Rich & Aromatic", "✓ Appealing Textures"], category: 'gourmand', keywords: 'coffee, cream, gourmand, comforting, warm, aromatic', prompt: "An appetizing shot inspired by a creamy latte. Use swirling textures of coffee and cream as a background, with a warm, comforting color palette of beiges and browns. Do not include any text in the image." },
-                    'berry-burst': { name: "Berry Burst", description: "Vibrant, juicy berries and rich purples/reds for antioxidant-rich products.", features: ["✓ Vibrant & Juicy", "✓ Fresh & Energetic", "✓ High in Antioxidants"], category: 'gourmand', keywords: 'berry, fruit, juicy, vibrant, fresh, antioxidant', prompt: "A vibrant, energetic scene featuring the product alongside juicy, glistening berries (like blueberries and raspberries). This style is perfect for highlighting antioxidant-rich ingredients. Do not include any text in the image." },
-                    'honey-drizzle': { name: "Honey Drizzle", description: "Golden, dripping honey and a warm, glowing light to highlight nourishing qualities.", features: ["✓ Golden & Glowing", "✓ Rich & Nourishing", "✓ Sweet & Natural"], category: 'gourmand', keywords: 'honey, golden, gourmand, nourishing, sweet, natural', prompt: "A luscious shot featuring golden, dripping honey. The lighting should be warm and glowing to emphasize the rich, nourishing qualities of the product or its ingredients. Do not include any text in the image." },
-                    
-                    // Category: Abstract
-                    'liquid-metal': { name: "Liquid Metal", description: "Flowing, reflective metallic surfaces create a futuristic and dynamic look.", features: ["✓ Futuristic & Sleek", "✓ Dynamic & Fluid", "✓ Highly Reflective"], category: 'abstract', keywords: 'liquid metal, chrome, futuristic, sleek, dynamic, fluid', prompt: "A futuristic and dynamic scene with the product surrounded by flowing, reflective, liquid-like metal (such as chrome or silver). The look is sleek, modern, and high-tech. Do not include any text in the image." },
-                    holographic: { name: "Holographic", description: "Iridescent, shifting colors create a mesmerizing and modern visual experience.", features: ["✓ Mesmerizing & Modern", "✓ Shifting Colors", "✓ Sci-Fi Inspired"], category: 'abstract', keywords: 'holographic, iridescent, modern, mesmerizing, sci-fi', prompt: "Create a mesmerizing product shot with a background of shifting, iridescent, holographic colors. The light should catch the surfaces to create a captivating, futuristic effect. Do not include any text in the image." },
-                    'geometric-patterns': { name: "Geometric Patterns", description: "Clean lines and repeating shapes form a structured, contemporary background.", features: ["✓ Structured & Modern", "✓ Bold & Graphic", "✓ Rhythmic Repetition"], category: 'abstract', keywords: 'geometric, patterns, shapes, modern, graphic, structured', prompt: "A contemporary shot with the product placed on or in front of a background of clean, repeating geometric shapes and patterns. The composition is structured, graphic, and visually bold. Do not include any text in the image." },
-                    
-                    // Category: Cultural
-                    'japanese-zen': { name: "Japanese Zen", description: "A tranquil scene with bamboo, smooth stones, and a sense of peaceful balance.", features: ["✓ Tranquil & Balanced", "✓ Natural Materials", "✓ Minimalist Harmony"], category: 'cultural', keywords: 'japanese, zen, tranquil, balance, minimalist, harmony', prompt: "A tranquil, minimalist scene inspired by a Japanese Zen garden. Use elements like smooth stones, fine sand, and a single bamboo stalk to create a sense of peace and balance. Do not include any text in the image." },
-                    'moroccan-riad': { name: "Moroccan Riad", description: "Rich tiles, archways, and warm, intricate patterns for an exotic, luxurious feel.", features: ["✓ Exotic & Luxurious", "✓ Intricate Patterns", "✓ Warm & Inviting"], category: 'cultural', keywords: 'moroccan, riad, exotic, tile, intricate, warm', prompt: "An exotic and luxurious scene set in a Moroccan Riad. Feature intricate tilework (Zellij), warm lighting filtering through archways, and a rich, inviting atmosphere. Do not include any text in the image." },
-                    'scandinavian-hygge': { name: "Scandinavian Hygge", description: "Cozy, comfortable scene with soft textiles, natural wood, and warm candlelight.", features: ["✓ Cozy & Comfortable", "✓ Natural & Simple", "✓ Warm & Inviting"], category: 'cultural', keywords: 'scandinavian, hygge, cozy, comfortable, simple, warm', prompt: "A cozy and inviting scene embodying the Danish concept of 'Hygge'. Use soft textiles (like wool blankets), natural light wood, and the warm glow of candlelight. Do not include any text in the image." },
+                    scene: {
+                        'studio-shot': { name: "Studio Shot", prompt: "A classic, professional studio product photograph on a seamless paper background with controlled lighting." },
+                        'tabletop-scene': { name: "Tabletop Scene", prompt: "A clean tabletop shot on a modern surface like light wood or white marble, with minimal propping." },
+                        'bathroom-shelfie': { name: "Bathroom Shelfie", prompt: "A chic bathroom 'shelfie' with the product on a marble or wood shelf next to stylish items." },
+                        'by-the-pool': { name: "By the Pool", prompt: "A bright summer scene with the product on the edge of a sparkling blue swimming pool." },
+                        'in-nature': { name: "In Nature", prompt: "The product in a natural outdoor setting, like on a mossy rock, in lush ferns, or by a stream." },
+                        'clinical-lab': { name: "Clinical Lab Setting", prompt: "A clean, minimalist lab setting with the product next to laboratory glassware." },
+                        'zen-garden': { name: "Zen Garden", prompt: "A tranquil scene with the product in a miniature zen garden on raked white sand with smooth stones." },
+                        'silk-sheets': { name: "On Silk Sheets", prompt: "A luxurious shot with the product resting on crumpled, elegant silk or satin sheets." },
+                        'minimalist-podium': { name: "Minimalist Podium", prompt: "The product on a simple, geometric podium or block against a solid, single-color background." },
+                        'rooftop-sunset': { name: "Rooftop Garden at Sunset", prompt: "The product placed in a lush rooftop garden, with the warm, golden light of a city sunset in the background." },
+                        'art-gallery': { name: "Modern Art Gallery", prompt: "The product displayed like a piece of art on a pedestal in a minimalist modern art gallery with abstract paintings." },
+                        'cafe-window': { name: "Cozy Cafe Window", prompt: "The product on a small table by a cafe window, with soft light filtering through and a blurred street view outside." },
+                        'hanok-courtyard': { name: "Traditional Hanok Courtyard", prompt: "A serene scene with the product in a traditional Korean hanok courtyard, featuring wooden architecture and stone elements." },
+                        'misty-waterfall': { name: "Misty Waterfall", prompt: "The product resting on a wet rock with a soft-focus, misty waterfall in the background, evoking purity." },
+                        'flower-petals': { name: "Bed of Flower Petals", prompt: "The product nestled in a bed of soft, delicate flower petals (e.g., cherry blossoms or peonies)." },
+                        'wet-slate': { name: "Wet Black Slate", prompt: "The product on a dark, wet slate surface with beautiful water ripples and reflections." },
+                        'greenhouse': { name: "Lush Greenhouse", prompt: "A vibrant scene inside a greenhouse, with the product surrounded by lush, exotic plants and dappled sunlight." },
+                    },
+                    composition: {
+                        'flat-lay': { name: "Flat Lay (Top-Down)", prompt: "A beautifully organized top-down flat lay composition with the product as the central element." },
+                        'hero-shot': { name: "Hero Shot (Iconic)", prompt: "A powerful 'hero shot' of the product as the sole focus, shot from a slightly low angle." },
+                        'group-shot': { name: "Group Shot (Product Line)", prompt: "An elegant 'family' photograph showcasing the main product with 2-3 other complementary products." },
+                        'ugc-style': { name: "UGC Style (User Shot)", prompt: "**CRITICAL STYLE: User-Generated Content (UGC).** The image must look like a candid, authentic photo taken by a real customer on their smartphone. The composition should be natural and slightly imperfect, as if hand-held. Place the product in an everyday, realistic setting like a messy bathroom counter, inside a handbag, or on a car seat. The lighting must be natural and un-staged (e.g., window light, indoor lamp), NOT professional studio lighting. Avoid any hint of a professional photoshoot, perfect propping, or overly clean backgrounds. The final image should feel personal and trustworthy." }
+                    },
+                    lighting: {
+                        'golden-hour': { name: "Golden Hour Glow", prompt: "Bathe the product in the warm, beautiful light of the 'golden hour' (sunrise or sunset)." },
+                        'natural-sunlight': { name: "Bright Natural Sunlight", prompt: "Use bright, clear, natural sunlight to illuminate the product for a fresh, clean look." },
+                        'soft-diffused': { name: "Soft & Diffused", prompt: "Use soft, diffused lighting (like an overcast day) to create gentle shadows." },
+                        'hard-light-shadows': { name: "Hard Light & Sharp Shadows", prompt: "Use direct, hard light to create sharp, dramatic shadows for a bold, graphic look." },
+                        'dramatic-side': { name: "Dramatic Side Light", prompt: "Light the product dramatically from one side, creating deep shadows to highlight texture." },
+                        'backlit-glow': { name: "Backlit Glow", prompt: "Create a soft, ethereal glow by placing the main light source behind the product." }
+                    },
+                    mood: {
+                        'playful-vibrant': { name: "Playful & Vibrant", prompt: "Create a fun, energetic scene with bold, vibrant, and contrasting color blocks." },
+                        'moody-cinematic': { name: "Moody & Cinematic", prompt: "Create a moody, cinematic shot with a dark, sophisticated color palette and dramatic, focused lighting." },
+                        'serene-calm': { name: "Serene & Calm", prompt: "Create a serene, calm atmosphere with a muted, peaceful color palette and gentle, soft lighting."},
+                        'holographic': { name: "Holographic & Modern", prompt: "Create a mesmerizing shot with a background of shifting, iridescent, holographic colors." },
+                        'luxurious-opulent': { name: "Luxurious & Opulent", prompt: "Evoke luxury with rich textures like velvet or marble, a deep color palette, and soft, glowing light." },
+                        'fresh-clean': { name: "Fresh & Clean", prompt: "Create a feeling of ultimate freshness with bright, high-key lighting and a white or light blue palette." },
+                        'earthy-natural': { name: "Earthy & Natural", prompt: "Create an earthy, organic vibe with a palette of warm, muted earth tones and natural textures." }
+                    }
                 };
 
+                this.textureStyles = {
+                    'hydrators': { name: "Hydrators & Humectants", icon: "💦", prompt: "Create a 'glass skin' effect, surrounding the product with a dewy mist and microscopic, glowing water droplets to visualize intense hydration and the power of humectants." },
+                    'botanicals': { name: "Botanical Soothing Agents", icon: "🌿", prompt: "Create a beautiful, flat-lay composition featuring the product surrounded by its key botanical ingredients: a prominent frond of Jeju aloe, with smaller sprigs of calendula, thyme, edelweiss, and a few white daisy petals. The background should be clean and natural, emphasizing the calming and soothing nature of these extracts." },
+                    'niacinamide': { name: "Niacinamide", icon: "🧪", prompt: "Create a clean, scientific, and minimalist scene. The product is placed on a clear acrylic block with a soft, bright, even glow emanating from behind, suggesting skin brightening and pore refinement. Subtly hint at a molecular structure in the background." },
+                    'creamy-swirl': { name: "Creamy Swirl", icon: "🍦", prompt: "Seamlessly integrate the product into a rich, luscious swirl of cream, highlighting its smooth and hydrating texture." },
+                    'gel-texture': { name: "Gel Texture", icon: "💧", prompt: "Focus on the product's transparent gel texture on a glass surface, with lighting that emphasizes its clarity and purity." },
+                    'rice-water': { name: "Rice Water", icon: "🍚", prompt: "Place the product in or beside a shallow bowl of milky-white rice water, with a few perfect grains of white rice scattered nearby." },
+                    'jeju-volcanic': { name: "Jeju Volcanic Clay", icon: "🌋", prompt: "Place the product on a textured surface of dark, wet volcanic clay or charcoal with dramatic and moody lighting." },
+                    'ginseng': { name: "Ginseng Root", icon: "🌱", prompt: "Artfully arrange the product with a beautiful, gnarled ginseng root on a dark, sophisticated background with warm, soft lighting." },
+                    'cherry-blossom': { name: "Cherry Blossom", icon: "🌸", prompt: "Surround the product with soft, pink cherry blossom petals, some gently floating in the air." },
+                };
 
-                // DOM element references
                 this.dom = {
                     mainContent: document.getElementById('mainContent'),
                     apiKeyModal: document.getElementById('apiKeyModal'),
@@ -912,40 +986,37 @@
             }
 
             init() {
-                this.populateStyleDropdown();
+                this.populateStyleDropdowns();
+                this.populateTextureGrid();
                 this.setupEventListeners();
                 this.setupDragAndDrop();
                 this.checkAndLoadApiKey();
             }
+            
+            populateStyleDropdowns() {
+                const populate = (selectId, styles) => {
+                    const select = document.getElementById(selectId);
+                    select.innerHTML = '<option value="automatic" selected>AI Generated</option>';
+                    for (const [key, style] of Object.entries(styles)) {
+                        select.add(new Option(style.name, key));
+                    }
+                };
+                populate('sceneSelect', this.photographyStyles.scene);
+                populate('compositionSelect', this.photographyStyles.composition);
+                populate('lightingSelect', this.photographyStyles.lighting);
+                populate('moodSelect', this.photographyStyles.mood);
+            }
 
-            populateStyleDropdown() {
-                const selectElement = document.getElementById('styleSelectDropdown');
-                selectElement.innerHTML = ''; 
-
-                const defaultOption = document.createElement('option');
-                defaultOption.value = "";
-                defaultOption.textContent = "Select a preset style...";
-                selectElement.appendChild(defaultOption);
-
-                const categories = [...new Set(Object.values(this.photographyStyles).map(style => style.category))];
-                
-                const categoryOrder = ['minimal', 'natural', 'texture', 'luxury', 'trendy', 'marketing', 'gourmand', 'abstract', 'cultural'];
-                const sortedCategories = categoryOrder.filter(c => categories.includes(c));
-
-
-                sortedCategories.forEach(category => {
-                    const optgroup = document.createElement('optgroup');
-                    optgroup.label = category.charAt(0).toUpperCase() + category.slice(1);
-                    
-                    Object.entries(this.photographyStyles).forEach(([key, style]) => {
-                        if (style.category === category) {
-                            const option = document.createElement('option');
-                            option.value = key;
-                            option.textContent = style.name;
-                            optgroup.appendChild(option);
-                        }
-                    });
-                    selectElement.appendChild(optgroup);
+            populateTextureGrid() {
+                const grid = document.getElementById('textureGrid');
+                grid.innerHTML = '';
+                Object.entries(this.textureStyles).forEach(([key, style]) => {
+                    const card = document.createElement('div');
+                    card.className = 'texture-card';
+                    card.dataset.key = key;
+                    card.innerHTML = `<span class="texture-card__icon">${style.icon}</span><span class="texture-card__name">${style.name}</span>`;
+                    card.addEventListener('click', () => this.handleTextureSelection(key));
+                    grid.appendChild(card);
                 });
             }
 
@@ -956,21 +1027,44 @@
                 document.getElementById('analyzeUrlBtn').addEventListener('click', () => this.analyzeUrl());
                 document.getElementById('proceedToStyle').addEventListener('click', () => this.showStyleSelection());
                 
-                document.getElementById('styleSelectDropdown').addEventListener('change', (e) => this.handleStyleSelection(e.target.value));
+                document.getElementById('sceneSelect').addEventListener('change', (e) => this.styleSelections.scene = e.target.value);
+                document.getElementById('compositionSelect').addEventListener('change', (e) => this.styleSelections.composition = e.target.value);
+                document.getElementById('lightingSelect').addEventListener('change', (e) => this.styleSelections.lighting = e.target.value);
+                document.getElementById('moodSelect').addEventListener('change', (e) => this.styleSelections.mood = e.target.value);
 
-                document.getElementById('backgroundSelect').addEventListener('change', (e) => { this.customization.background = e.target.value; });
-                document.getElementById('lightingSelect').addEventListener('change', (e) => { this.customization.lighting = e.target.value; });
                 document.getElementById('formatSelect').addEventListener('change', (e) => { this.customization.format = e.target.value; });
-                document.getElementById('modelSelect').addEventListener('change', (e) => { this.customization.model = e.target.value; });
+
+                const modelTypeSelect = document.getElementById('modelTypeSelect');
+                modelTypeSelect.addEventListener('change', (e) => {
+                    this.customization.modelType = e.target.value;
+                    const ageContainer = document.getElementById('ageInputContainer');
+                    const ageInput = document.getElementById('modelAgeInput');
+                    if (e.target.value.includes('female') || e.target.value.includes('male')) {
+                        ageContainer.classList.remove('hidden');
+                    } else {
+                        ageContainer.classList.add('hidden');
+                        ageInput.value = '';
+                        this.customization.modelAge = '';
+                    }
+                });
+                document.getElementById('modelAgeInput').addEventListener('input', (e) => this.customization.modelAge = e.target.value);
+                
+                const benefitsInput = document.getElementById('productBenefitsInput');
+                const stylingContainer = document.getElementById('benefitStylingContainer');
+                benefitsInput.addEventListener('input', () => {
+                    if (benefitsInput.value.trim() !== '') {
+                        stylingContainer.classList.remove('hidden');
+                    } else {
+                        stylingContainer.classList.add('hidden');
+                    }
+                });
+
                 document.getElementById('generateBtn').addEventListener('click', () => this.startGeneration());
                 document.getElementById('createNewBtn')?.addEventListener('click', () => this.resetApp());
                 document.getElementById('refineBtn')?.addEventListener('click', () => this.refineResults());
-                
                 document.getElementById('regenerateBtn').addEventListener('click', () => this.regenerateImage());
 
-                document.querySelectorAll('.format-btn').forEach(btn => {
-                    btn.addEventListener('click', (e) => this.exportFormat(e.currentTarget.dataset.type));
-                });
+                document.querySelectorAll('.format-btn').forEach(btn => btn.addEventListener('click', (e) => this.exportFormat(e.currentTarget.dataset.type)));
                 document.querySelector('.export-btn')?.addEventListener('click', () => this.downloadAll());
                 this.dom.saveApiKeyBtn.addEventListener('click', () => this.saveApiKey());
                 this.dom.settingsToggleBtn.addEventListener('click', () => this.showApiKeyModal());
@@ -980,36 +1074,17 @@
                 });
             }
 
-            handleStyleSelection(styleName) {
-                const previewPanel = document.getElementById('stylePreviewPanel');
-                const customizationPanel = document.getElementById('customizationPanel');
-
-                if (styleName && this.photographyStyles[styleName]) {
-                    this.selectedStyle = styleName;
-                    const styleData = this.photographyStyles[styleName];
-
-                    document.getElementById('stylePreviewName').textContent = styleData.name;
-                    document.getElementById('stylePreviewDescription').textContent = styleData.description;
-                    const featuresContainer = document.getElementById('stylePreviewFeatures');
-                    featuresContainer.innerHTML = ''; 
-                    
-                    styleData.features.forEach(featureText => {
-                        const span = document.createElement('span');
-                        span.textContent = featureText;
-                        featuresContainer.appendChild(span);
-                    });
-                    
-                    previewPanel.style.display = 'block';
-                    customizationPanel.style.display = 'block';
-                    customizationPanel.open = true;
-                    this.showNotification(`${styleData.name} style selected!`, 'success');
+            handleTextureSelection(textureKey) {
+                const clickedCard = document.querySelector(`.texture-card[data-key="${textureKey}"]`);
+                if (clickedCard.classList.contains('selected')) {
+                    clickedCard.classList.remove('selected');
+                    this.selectedTexture = null;
                 } else {
-                    this.selectedStyle = null;
-                    previewPanel.style.display = 'none';
-                    customizationPanel.style.display = 'none';
+                    document.querySelectorAll('.texture-card').forEach(card => card.classList.remove('selected'));
+                    clickedCard.classList.add('selected');
+                    this.selectedTexture = textureKey;
                 }
             }
-
 
             setupDragAndDrop() {
                 const dropZone = this.dom.dropZone;
@@ -1070,11 +1145,7 @@
                 this.showNotification('Scraping product images from URL...', 'info');
                 try {
                     const proxyUrl = `https://proxy.cors.sh/${url}`;
-                    const response = await fetch(proxyUrl, {
-                        headers: {
-                            'x-cors-api-key': 'temp_617565919426f8b3c068393961f7492c'
-                        }
-                    });
+                    const response = await fetch(proxyUrl, { headers: { 'x-cors-api-key': 'temp_617565919426f8b3c068393961f7492c' } });
                     if (!response.ok) throw new Error(`Failed to fetch URL content. Status: ${response.status}`);
                     const html = await response.text();
                     const parser = new DOMParser();
@@ -1091,7 +1162,7 @@
                     this.selectedImages = [];
                     const imagesGrid = document.getElementById('imagesGrid');
                     imagesGrid.innerHTML = '';
-                    productImages.slice(0, 10).forEach((src, index) => { // Limit to 10 images
+                    productImages.slice(0, 10).forEach((src, index) => {
                         const imageData = { id: index, src: src, selected: index === 0 };
                         this.selectedImages.push(imageData);
                         this.createImagePreview(imageData);
@@ -1148,27 +1219,69 @@
             }
 
             async startGeneration() {
-                if (!this.selectedStyle) { this.showNotification('Please select a K-Beauty vibe first', 'error'); return; }
                 document.getElementById('styleSection').classList.add('hidden');
                 document.getElementById('generationSection').classList.remove('hidden');
 
-                let modelPromptPart = '';
-                const modelValue = this.customization.model;
-                if (modelValue === 'hand') {
-                    modelPromptPart = " The product is being held elegantly by a South Asian Indian female model's well-manicured hand.";
-                } else if (modelValue === '20s') {
-                    modelPromptPart = " The scene features a photorealistic South Asian Indian female model in her 20s, interacting naturally with the product in a lifestyle setting.";
-                } else if (modelValue === '30s') {
-                    modelPromptPart = " The scene features a photorealistic South Asian Indian female model in her 30s, interacting naturally with the product in a lifestyle setting.";
-                } else if (modelValue === '40s') {
-                    modelPromptPart = " The scene features a photorealistic South Asian Indian female model in her 40s, interacting naturally with the product in a lifestyle setting.";
+                let styleGuide = "--- STYLE GUIDE ---";
+                let hasCustomStyle = false;
+                for (const [category, selectionKey] of Object.entries(this.styleSelections)) {
+                    if (selectionKey !== 'automatic') {
+                        const selectedStyle = this.photographyStyles[category][selectionKey];
+                        if (selectedStyle) {
+                            styleGuide += `\n- ${category.charAt(0).toUpperCase() + category.slice(1)}: ${selectedStyle.prompt}`;
+                            hasCustomStyle = true;
+                        }
+                    }
+                }
+                if (!hasCustomStyle) {
+                    styleGuide += "\n- The AI should automatically choose the best scene, composition, lighting, and mood for a premium K-Beauty product shot.";
                 }
 
-                const basePrompt = `You are an expert product image compositor. Your SOLE task is to take the user-provided product image and place it, completely unaltered, into a new, photorealistic scene. **CRITICAL COMMAND: The original product's packaging, logos, text, labels, colors, shape, and all visual details MUST be preserved with 100% fidelity. DO NOT regenerate, redraw, or modify the product in any way.** The new scene should match the following style: '${this.photographyStyles[this.selectedStyle].name}'.`;
-                const sceneDetails = `--- SCENE DETAILS --- Background: ${this.customization.background}. Lighting: ${this.customization.lighting}. Aspect Ratio: ${this.customization.format}.${modelPromptPart}`;
-                const styleGuide = `--- STYLE GUIDE --- ${this.photographyStyles[this.selectedStyle].prompt}`;
+                let texturePromptPart = '';
+                if (this.selectedTexture && this.textureStyles[this.selectedTexture]) {
+                    const textureData = this.textureStyles[this.selectedTexture];
+                    texturePromptPart = ` --- TEXTURE & INGREDIENT ENHANCEMENT --- Add the following element or texture to the scene, inspired by '${textureData.name}': ${textureData.prompt}`;
+                }
+
+                let modelPromptPart = '';
+                if (this.customization.modelType !== 'none') {
+                    let description = '';
+                    switch (this.customization.modelType) {
+                        case 'hand_indian': description = "a South Asian Indian model's well-manicured hand"; break;
+                        case 'hand_korean': description = "an East Asian Korean model's well-manicured hand"; break;
+                        case 'indian_female': description = `a photorealistic South Asian Indian female model ${this.customization.modelAge ? `approximately ${this.customization.modelAge} years old` : ''}`; break;
+                        case 'indian_male': description = `a photorealistic South Asian Indian male model ${this.customization.modelAge ? `approximately ${this.customization.modelAge} years old` : ''}`; break;
+                        case 'korean_female': description = `a photorealistic East Asian Korean female model ${this.customization.modelAge ? `approximately ${this.customization.modelAge} years old` : ''}`; break;
+                        case 'korean_male': description = `a photorealistic East Asian Korean male model ${this.customization.modelAge ? `approximately ${this.customization.modelAge} years old` : ''}`; break;
+                    }
+                    if (description) {
+                       modelPromptPart = this.customization.modelType.startsWith('hand') ? ` The product is being held elegantly by ${description}.` : ` The scene features ${description}, interacting naturally with the product in a lifestyle setting.`;
+                    }
+                }
+
+                const benefitsInput = document.getElementById('productBenefitsInput').value.trim();
+                let benefitsOnImagePromptPart = '';
+                if (benefitsInput) {
+                    const color = document.getElementById('benefitColorSelect').value;
+                    const font = document.getElementById('benefitFontSelect').value;
+                    const size = document.getElementById('benefitFontSizeSelect').value;
+
+                    let styleInstructions = '';
+                    if (color !== 'automatic') styleInstructions += ` The text color must be ${color}.`;
+                    if (font !== 'automatic') styleInstructions += ` The font must be an ${font} style.`;
+                    if (size !== 'automatic') styleInstructions += ` The font size should be relatively ${size}.`;
+
+                    if (styleInstructions.trim() === '') {
+                        styleInstructions = ' The AI should choose the best font, color, and size for maximum impact and readability.';
+                    }
+
+                    benefitsOnImagePromptPart = ` --- TEXT OVERLAY --- **Crucial instruction:** You must act as a graphic designer. Creatively and elegantly overlay the following benefits onto the image as clean, readable text: "${benefitsInput}".${styleInstructions} The text must be well-placed, 100% accurate, and look like a professional part of the advertisement.`;
+                }
+
+                const basePrompt = `You are an expert product image compositor. Your SOLE task is to take the user-provided product image and place it, completely unaltered, into a new, photorealistic scene. **CRITICAL COMMAND: The original product's packaging, logos, text, labels, colors, shape, and all visual details MUST be preserved with 100% fidelity. DO NOT regenerate, redraw, or modify the product in any way.**`;
+                const sceneDetails = `--- SCENE DETAILS --- Aspect Ratio: ${this.customization.format}.${modelPromptPart}`;
                 
-                const imagePrompt = `${basePrompt} ${sceneDetails} ${styleGuide}`;
+                const imagePrompt = `${basePrompt} ${sceneDetails} ${styleGuide} ${texturePromptPart} ${benefitsOnImagePromptPart}`;
                 this.lastUsedPrompt = imagePrompt;
                 await this.generateContent(imagePrompt);
             }
@@ -1215,29 +1328,45 @@
                 }
             }
 
+            // ==========================================================
+            // CORE AI FUNCTIONALITY - UNCHANGED
+            // ==========================================================
             async generateImageFromPrompt(prompt) {
                  const imageData = await this.getSelectedImageAsBase64();
                  if (!imageData) return;
                  try {
-                    const { base64ImageData, mimeType } = imageData;
-                    const imageApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent?key=${this.apiKey}`;
-                    const imagePayload = {
-                        contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: mimeType, data: base64ImageData } }] }],
-                        generationConfig: { responseModalities: ['IMAGE'] },
-                    };
-                    const imageResponse = await fetch(imageApiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(imagePayload) });
-                    if (!imageResponse.ok) throw new Error(`Image generation failed: ${imageResponse.statusText}`);
-                    const imageResult = await imageResponse.json();
-                    const generatedBase64 = imageResult?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
-                    if (!generatedBase64) throw new Error('No image data returned from API. It might have been blocked.');
-                    this.generatedImageUrl = `data:image/png;base64,${generatedBase64}`;
-                    
-                    document.getElementById('generatedPreview').innerHTML = `<img src="${this.generatedImageUrl}" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">`;
-                    
-                    this.showNotification('Image regenerated successfully!', 'success');
+                     const { base64ImageData, mimeType } = imageData;
+                     const imageApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent?key=${this.apiKey}`;
+                     const imagePayload = {
+                         contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: mimeType, data: base64ImageData } }] }],
+                         generationConfig: { responseModalities: ['IMAGE'] },
+                     };
+
+                     const imageResponse = await fetch(imageApiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(imagePayload) });
+                     
+                     if (!imageResponse.ok) {
+                        const errorBody = await imageResponse.json();
+                        console.error("Image API Error:", errorBody);
+                        throw new Error(`Image generation failed: ${imageResponse.statusText} - ${errorBody.error.message}`);
+                     }
+
+                     const imageResult = await imageResponse.json();
+                     const generatedBase64 = imageResult?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+                     
+                     if (!generatedBase64) {
+                        console.error("Image API Response Issue:", imageResult);
+                        if(imageResult.candidates?.[0]?.finishReason === 'SAFETY') {
+                            throw new Error('Image generation was blocked for safety reasons. Please adjust your prompt.');
+                        }
+                        throw new Error('No image data returned from API. The request may have been blocked.');
+                     }
+
+                     this.generatedImageUrl = `data:image/png;base64,${generatedBase64}`;
+                     document.getElementById('generatedPreview').innerHTML = `<img src="${this.generatedImageUrl}" style="width: 100%; height: 100%; object-fit: contain; border-radius: inherit;">`;
                  } catch (error) {
-                    console.error('API Regeneration Error:', error);
-                    this.showNotification(error.message || 'An error occurred during regeneration.', 'error');
+                     console.error('API Regeneration Error:', error);
+                     this.showNotification(error.message || 'An error occurred during regeneration.', 'error');
+                     this.resetAppToStyleSelection(); // Go back if image fails
                  }
             }
 
@@ -1260,23 +1389,38 @@
                     progressText.textContent = 'Generating your new product image...';
                     progressFill.style.width = '25%';
                     await this.generateImageFromPrompt(imagePrompt);
+                    
+                    if(!this.generatedImageUrl) { // Stop if image generation failed
+                        throw new Error("Image generation failed. Cannot proceed to generate text.");
+                    }
 
                     progressSteps.step2.classList.add('active');
                     progressSteps.step3.classList.add('active');
                     progressFill.style.width = '75%';
 
                     progressText.textContent = 'Creating marketing copy & hashtags...';
-                    const textPrompt = `You are a social media manager for The Face Shop, a K-Beauty brand. Based on the '${this.photographyStyles[this.selectedStyle].name}' style, create a marketing caption and a list of relevant hashtags. The product is a skincare/cosmetic item. Return the response as a valid JSON object with two keys: "caption" and "hashtags". The hashtags should be a single string with each hashtag starting with #.`;
+                    
+                    const textPrompt = `You are a social media manager for The Face Shop. Create a short, engaging marketing caption and a list of relevant hashtags for a K-Beauty product. Return the response as a valid JSON object with two keys: "caption" and "hashtags". The hashtags should be a single string.`;
+                    
                     const textApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${this.apiKey}`;
                     const textPayload = {
                         contents: [{ parts: [{ text: textPrompt }] }],
                         generationConfig: { responseMimeType: "application/json" }
                     };
                     const textResponse = await fetch(textApiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(textPayload) });
-                    if (!textResponse.ok) throw new Error(`Text generation failed: ${textResponse.statusText}`);
+                    
+                    if (!textResponse.ok) {
+                        const errorBody = await textResponse.json();
+                        console.error("Text API Error:", errorBody);
+                        throw new Error(`Text generation failed: ${textResponse.statusText} - ${errorBody.error.message}`);
+                    }
+
                     const textResult = await textResponse.json();
                     const textContent = textResult.candidates?.[0]?.content?.parts?.[0]?.text;
-                    if (!textContent) throw new Error('No text data returned from API.');
+                    if (!textContent) {
+                        console.error("Text API Response Issue:", textResult);
+                        throw new Error('No text data returned from API.');
+                    }
                     const parsedText = JSON.parse(textContent);
                     document.getElementById('generatedCaption').value = parsedText.caption;
                     document.getElementById('generatedHashtags').value = parsedText.hashtags;
@@ -1293,13 +1437,14 @@
                     this.resetAppToStyleSelection();
                 }
             }
-
+            // ==========================================================
+            // END OF CORE AI FUNCTIONALITY
+            // ==========================================================
 
             showResults() {
                 document.getElementById('generationSection').classList.add('hidden');
                 document.getElementById('resultsSection').classList.remove('hidden');
                 document.getElementById('promptTextarea').value = this.lastUsedPrompt;
-                
                 this.switchVariation(this.customization.format.replace(':', ''));
                 this.animateStats();
                 this.showNotification('Your K-Beauty content is ready!', 'success');
@@ -1316,10 +1461,8 @@
 
             switchVariation(format) {
                 const previewContainer = document.getElementById('previewImage');
-                previewContainer.className = 'preview-image'; // Reset classes
-                let aspectClass = 'portrait';
-                if(format === '11') aspectClass = 'square';
-                if(format === '916') aspectClass = 'story';
+                previewContainer.className = 'preview-image';
+                let aspectClass = format === '11' ? 'square' : (format === '916' ? 'story' : 'portrait');
                 previewContainer.classList.add(`preview-image--${aspectClass}`);
             }
 
@@ -1353,21 +1496,28 @@
             }
 
             resetApp() {
-                this.selectedImages = []; this.selectedStyle = null; this.generatedImageUrl = null; this.lastUsedPrompt = '';
+                this.selectedImages = []; this.selectedTexture = null; this.generatedImageUrl = null; this.lastUsedPrompt = '';
+                this.styleSelections = { scene: 'automatic', composition: 'automatic', lighting: 'automatic', mood: 'automatic' };
+
                 document.getElementById('uploadSection').classList.remove('hidden');
                 ['styleSection', 'generationSection', 'resultsSection'].forEach(id => document.getElementById(id).classList.add('hidden'));
+                
                 document.getElementById('uploadedImages').style.display = 'none';
-                document.getElementById('customizationPanel').style.display = 'none';
-                document.getElementById('stylePreviewPanel').style.display = 'none';
+                document.querySelectorAll('.texture-card').forEach(c => c.classList.remove('selected'));
                 document.getElementById('imagesGrid').innerHTML = '';
                 document.getElementById('generatedPreview').innerHTML = '';
-                ['fileInput', 'productUrl', 'promptTextarea', 'styleSelectDropdown'].forEach(id => document.getElementById(id).value = '');
+                ['fileInput', 'productUrl', 'promptTextarea', 'modelAgeInput', 'productBenefitsInput'].forEach(id => document.getElementById(id).value = '');
                 
-                document.getElementById('formatSelect').value = '4:5';
-                document.getElementById('backgroundSelect').selectedIndex = 0;
-                document.getElementById('lightingSelect').selectedIndex = 0;
-                document.getElementById('modelSelect').selectedIndex = 0;
+                ['sceneSelect', 'compositionSelect', 'lightingSelect', 'moodSelect', 'formatSelect', 'modelTypeSelect', 'benefitColorSelect', 'benefitFontSelect', 'benefitFontSizeSelect'].forEach(id => {
+                    const el = document.getElementById(id);
+                    el.value = el.options[0].value;
+                });
 
+                document.getElementById('benefitStylingContainer').classList.add('hidden');
+                document.getElementById('ageInputContainer').classList.add('hidden');
+                this.customization.modelType = 'none';
+                this.customization.modelAge = '';
+                
                 this.showNotification('Ready to create new K-Beauty content!', 'info');
             }
 
@@ -1402,11 +1552,7 @@
              
             async imageUrlToBase64(url) {
                 const proxyUrl = `https://proxy.cors.sh/${url}`;
-                const response = await fetch(proxyUrl, {
-                    headers: {
-                        'x-cors-api-key': 'temp_617565919426f8b3c068393961f7492c'
-                    }
-                });
+                const response = await fetch(proxyUrl, { headers: { 'x-cors-api-key': 'temp_617565919426f8b3c068393961f7492c' } });
                 if (!response.ok) throw new Error(`Failed to fetch image for conversion. Status: ${response.status}`);
                 const blob = await response.blob();
                 return new Promise((resolve, reject) => {
