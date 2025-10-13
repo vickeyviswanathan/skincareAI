@@ -1450,6 +1450,7 @@
                     closeApiKeyModalBtn: document.getElementById('closeApiKeyModalBtn'),
                     settingsToggleBtn: document.getElementById('settingsToggleBtn'),
                     dropZone: document.getElementById('dropZone'),
+                    refDrop: document.getElementById('refDrop'),
                     fileInput: document.getElementById('fileInput'),
                 };
             }
@@ -1556,14 +1557,31 @@
             }
 
             setupDragAndDrop() {
-                const dropZone = this.dom.dropZone;
+                // Helper function to set up a single drop zone
+                const setupZone = (element, dropHandler) => {
+                    if (!element) return;
+                    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                        element.addEventListener(eventName, this.preventDefaults, false);
+                    });
+                    ['dragenter', 'dragover'].forEach(eventName => {
+                        element.addEventListener(eventName, () => element.classList.add('drag-over'), false);
+                    });
+                    ['dragleave', 'drop'].forEach(eventName => {
+                        element.addEventListener(eventName, () => element.classList.remove('drag-over'), false);
+                    });
+                    element.addEventListener('drop', dropHandler, false);
+                };
+
+                // Setup for the main product drop zone
+                setupZone(this.dom.dropZone, (e) => this.handleDrop(e));
+
+                // Setup for the reference image drop zone
+                setupZone(this.dom.refDrop, (e) => this.handleRefDrop(e));
+                
+                // Global listeners to prevent browser from opening the file
                 ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
-                    dropZone.addEventListener(eventName, this.preventDefaults, false);
                     document.body.addEventListener(eventName, this.preventDefaults, false);
                 });
-                ['dragenter', 'dragover'].forEach(eventName => dropZone.addEventListener(eventName, () => dropZone.classList.add('drag-over'), false));
-                ['dragleave', 'drop'].forEach(eventName => dropZone.addEventListener(eventName, () => dropZone.classList.remove('drag-over'), false));
-                dropZone.addEventListener('drop', (e) => this.handleDrop(e), false);
             }
 
             preventDefaults(e) { e.preventDefault(); e.stopPropagation(); }
@@ -1573,6 +1591,23 @@
                 document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
                 document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
                 document.getElementById(tabName).classList.add('active');
+            }
+
+            handleRefDrop(event) {
+                const files = Array.from(event.dataTransfer.files);
+                const imageFile = files.find(file => file.type.startsWith('image/'));
+                if (imageFile) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        this.refImg = e.target.result.split(',')[1];
+                        document.getElementById('refImg').src = e.target.result;
+                        document.getElementById('refPrev').style.display = 'block';
+                        this.showNotification('Reference image loaded.', 'success');
+                    };
+                    reader.readAsDataURL(imageFile);
+                } else {
+                    this.showNotification('Please drop a single image file.', 'warning');
+                }
             }
 
             handleFileUpload(event) { this.processFiles(Array.from(event.target.files)); }
@@ -1747,7 +1782,7 @@
                     benefitsOnImagePromptPart = ` --- TEXT OVERLAY --- **Crucial instruction:** You must act as a graphic designer. Creatively and elegantly overlay the following benefits onto the image as clean, readable text: "${benefitsInput}".${styleInstructions} The text must be well-placed, 100% accurate, and look like a professional part of the advertisement.`;
                 }
 
-                const basePrompt = `You are an expert product image compositor. Your SOLE task is to take the user-provided product image and place it, completely unaltered, into a new, photorealistic scene. **CRITICAL COMMAND: The original product's packaging, logos, text, labels, colors, shape, and all visual details MUST be preserved with 100% fidelity. DO NOT regenerate, redraw, or modify the product in any way.**`;
+                const basePrompt = `You are an expert product image compositor creating an ultra photorealistic, 8k, high-detail, professional product photograph with studio quality lighting. Your SOLE task is to take the user-provided product image and place it, completely unaltered, into a new, photorealistic scene. **CRITICAL COMMAND: The original product's packaging, logos, text, labels, colors, shape, and all visual details MUST be preserved with 100% fidelity. DO NOT regenerate, redraw, or modify the product in any way.**`;
                 const sceneDetails = `--- SCENE DETAILS --- Aspect Ratio: ${this.customization.format}.${modelPromptPart}`;
                 
                 const imagePrompt = `${basePrompt} ${sceneDetails} ${styleGuide} ${texturePromptPart} ${benefitsOnImagePromptPart}`;
@@ -1766,9 +1801,56 @@
                 regenerateBtn.disabled = true;
                 regenerateBtn.textContent = 'Regenerating...';
                 this.showNotification('Generating new image with your prompt...', 'info');
-                await this.generateImageFromPrompt(newPrompt);
-                regenerateBtn.disabled = false;
-                regenerateBtn.textContent = '🎨 Regenerate Image';
+
+                try {
+                    if (this.mode === 'replace') {
+                        if (!this.refImg) throw new Error("Reference image is missing for replacement.");
+                        const imageData = await this.getSelectedImageAsBase64();
+                        if (!imageData) throw new Error("Product image is missing.");
+
+                        const { base64ImageData, mimeType } = imageData;
+                        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent?key=${this.apiKey}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                contents: [{
+                                    parts: [
+                                        { text: newPrompt },
+                                        { inlineData: { mimeType: 'image/jpeg', data: this.refImg } },
+                                        { inlineData: { mimeType: mimeType, data: base64ImageData } }
+                                    ]
+                                }],
+                                generationConfig: { responseModalities: ['IMAGE'] }
+                            })
+                        });
+
+                        if (!response.ok) {
+                            const errorBody = await response.json();
+                            throw new Error(`Replacement regeneration failed: ${errorBody.error.message || response.statusText}`);
+                        }
+                        const result = await response.json();
+                        const generatedBase64 = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+                        if (!generatedBase64) {
+                            if(result.candidates?.[0]?.finishReason === 'SAFETY') {
+                                throw new Error('Image generation was blocked for safety reasons. Please adjust your prompt.');
+                            }
+                            throw new Error("No image data returned from replacement API.");
+                        }
+
+                        this.generatedImageUrl = `data:image/png;base64,${generatedBase64}`;
+                        document.getElementById('generatedPreview').innerHTML = `<img src="${this.generatedImageUrl}" style="width:100%;height:100%;object-fit:contain;">`;
+
+                    } else {
+                        // Use the existing style preset logic
+                        await this.generateImageFromPrompt(newPrompt);
+                    }
+                } catch (error) {
+                    console.error('Regeneration Error:', error);
+                    this.showNotification(error.message || 'An error occurred during regeneration.', 'error');
+                } finally {
+                    regenerateBtn.disabled = false;
+                    regenerateBtn.textContent = '🎨 Regenerate Image';
+                }
             }
             
             resetAppToStyleSelection() {
@@ -2121,11 +2203,11 @@
 
                 if (this.mode === 'replace') {
                     const prompt = `You are an expert photorealistic compositor. You will be given two images. The first image is the reference scene which contains a product to be replaced. The second image is the new product to be placed into the scene.
-                    **Your task:** Replace the original product in the first image (the scene) with the new product from the second image.
+                    **Your task:** Replace the original product in the first image (the scene) with the new product from the second image to create an ultra photorealistic, 8k, high-detail image.
                     **Crucial rules:**
-                    1.  **Preserve the Scene:** The background, lighting, shadows, reflections, and overall composition of the first image must be perfectly maintained.
-                    2.  **Integrate the Product:** The new product must look like it was naturally part of the original photograph. Match the lighting and shadows on the new product to the scene.
-                    3.  **Do Not Alter the New Product:** The new product's label, packaging, and shape must remain 100% unchanged.
+                    1.  **Preserve the Scene:** The background, lighting, shadows, reflections, and overall composition of the first image must be perfectly maintained. The final image must look like a professional DSLR photograph.
+                    2.  **Integrate the Product:** The new product must look like it was naturally part of the original photograph. Match the lighting, shadows, and focus of the scene perfectly.
+                    3.  **Do Not Alter the New Product:** The new product's label, packaging, and shape must remain 100% unchanged and in sharp focus.
                     
                     Brand context for the new product: ${this.brand}`;
                     this.lastUsedPrompt = prompt;
