@@ -619,7 +619,6 @@
     
 
 /* Simple additions */
-.brand-select { position: fixed; top: 20px; right: 20px; z-index: 100; padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; background: white; }
 .mode-buttons { display: flex; justify-content: center; gap: 12px; margin-bottom: 20px; }
 .mode-buttons button { padding: 10px 24px; border: 1px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; }
 .mode-buttons button.active { background: #006745; color: white; }
@@ -630,13 +629,6 @@
 </style>
 </head>
 <body>
-    <select class="brand-select" id="brandSel">
-        <option value="thefaceshop">The Face Shop</option>
-        <option value="belif">belif</option>
-        <option value="dhcbeauty">DHC Beauty</option>
-        <option value="sixam">Six:AM</option>
-    </select>
-
     <div class="app-container">
         <header class="app-header">
             <div class="container">
@@ -660,14 +652,24 @@
 
         <main class="main-content" id="mainContent">
             <div class="container">
+            
+            <div class="form-group" style="max-width: 400px; margin: 0 auto 20px auto;">
+                <label class="form-label" for="brandSel">Select Your Brand</label>
+                <select class="form-control" id="brandSel">
+                    <option value="thefaceshop">The Face Shop</option>
+                    <option value="belif">belif</option>
+                    <option value="dhcbeauty">DHC Beauty</option>
+                    <option value="sixam">Six:AM</option>
+                </select>
+            </div>
                 
             <div class="mode-buttons">
                 <button id="styleBtn" class="active">Style Presets</button>
                 <button id="replaceBtn">Product Replace</button>
             </div>
             <div class="ref-upload" id="refUpload">
-                <h3>Reference Image</h3>
-                <p>Upload image with product to replace</p>
+                <h3 id="refUploadTitle">Reference Image</h3>
+                <p id="refUploadSubtitle">Upload image with product to replace</p>
                 <div class="ref-drop" id="refDrop">
                     <h4>📸 Click or drop reference image</h4>
                     <input type="file" id="refFile" accept="image/*" hidden>
@@ -679,8 +681,8 @@
             </div>
 <section class="upload-section" id="uploadSection">
                     <div class="section-header">
-                        <h2>Step 1: Upload Your Beauty Product</h2>
-                        <p>Upload images or paste a product URL. Our AI will automatically prepare your product for its glow-up.</p>
+                        <h2 id="uploadSectionTitle">Step 1: Upload Your Beauty Product</h2>
+                        <p id="uploadSectionSubtitle">Upload images or paste a product URL. Our AI will automatically prepare your product for its glow-up.</p>
                     </div>
                     
                     <div class="upload-area">
@@ -938,6 +940,12 @@
                 this.generatedImageUrl = null;
                 this.lastUsedPrompt = '';
                 
+                // --- ADDED PROPERTIES ---
+                this.brand = 'thefaceshop';
+                this.mode = 'style';
+                this.refImg = null;
+                // -----------------------
+
                 this.styleSelections = {
                     scene: 'automatic',
                     composition: 'automatic',
@@ -1495,7 +1503,13 @@
                 this.dom.fileInput.addEventListener('change', (e) => this.handleFileUpload(e));
                 this.dom.dropZone.addEventListener('click', () => this.dom.fileInput.click());
                 document.getElementById('analyzeUrlBtn').addEventListener('click', () => this.analyzeUrl());
-                document.getElementById('proceedToStyle').addEventListener('click', () => this.showStyleSelection());
+                document.getElementById('proceedToStyle').addEventListener('click', () => {
+                    if (this.mode === 'replace') {
+                        this.startGeneration();
+                    } else {
+                        this.showStyleSelection();
+                    }
+                });
                 
                 document.getElementById('sceneSelect').addEventListener('change', (e) => this.styleSelections.scene = e.target.value);
                 document.getElementById('compositionSelect').addEventListener('change', (e) => this.styleSelections.composition = e.target.value);
@@ -1542,6 +1556,50 @@
                 this.dom.apiKeyModal.addEventListener('click', (e) => {
                     if (e.target === this.dom.apiKeyModal) this.hideApiKeyModal();
                 });
+                
+                // --- Brand and Mode Listeners ---
+                document.getElementById('brandSel').addEventListener('change', (e) => {
+                    this.brand = e.target.value;
+                });
+
+                document.getElementById('styleBtn').addEventListener('click', () => {
+                    this.mode = 'style';
+                    document.getElementById('styleBtn').classList.add('active');
+                    document.getElementById('replaceBtn').classList.remove('active');
+                    document.getElementById('refUpload').classList.remove('show');
+
+                    // Reset titles for style mode
+                    document.getElementById('uploadSectionTitle').textContent = 'Step 1: Upload Your Beauty Product';
+                    document.getElementById('uploadSectionSubtitle').textContent = 'Upload images or paste a product URL. Our AI will automatically prepare your product for its glow-up.';
+                    document.getElementById('proceedToStyle').textContent = 'Continue to Style Selection →';
+                });
+
+                document.getElementById('replaceBtn').addEventListener('click', () => {
+                    this.mode = 'replace';
+                    document.getElementById('replaceBtn').classList.add('active');
+                    document.getElementById('styleBtn').classList.remove('active');
+                    document.getElementById('refUpload').classList.add('show');
+                    
+                    // Update titles for replace mode
+                    document.getElementById('refUploadTitle').textContent = 'Step 1: Upload Reference Scene';
+                    document.getElementById('refUploadSubtitle').textContent = 'Upload the background image where you want your new product to appear.';
+                    document.getElementById('uploadSectionTitle').textContent = 'Step 2: Upload New Product';
+                    document.getElementById('uploadSectionSubtitle').textContent = 'Upload the image of the product you want to place in the scene.';
+                    document.getElementById('proceedToStyle').textContent = 'Generate Replacement Image →';
+                });
+
+                document.getElementById('refFile').addEventListener('change', (e) => {
+                    if (e.target.files[0]) {
+                        const reader = new FileReader();
+                        reader.onload = (event) => {
+                            this.refImg = event.target.result.split(',')[1];
+                            document.getElementById('refImg').src = event.target.result;
+                            document.getElementById('refPrev').style.display = 'block';
+                        };
+                        reader.readAsDataURL(e.target.files[0]);
+                    }
+                });
+                document.getElementById('refDrop').addEventListener('click', () => document.getElementById('refFile').click());
             }
 
             handleTextureSelection(textureKey) {
@@ -1723,72 +1781,163 @@
             }
 
             async startGeneration() {
+                if (this.mode === 'replace') {
+                    if (!this.refImg) {
+                        this.showNotification('Please upload a reference image for replacement.', 'error');
+                        return;
+                    }
+                    if (this.selectedImages.length === 0) {
+                        this.showNotification('Please upload a new product image to place in the scene.', 'error');
+                        return;
+                    }
+                }
+
+                // Hide current sections and show progress
                 document.getElementById('styleSection').classList.add('hidden');
+                document.getElementById('uploadSection').classList.add('hidden');
+                document.getElementById('refUpload').classList.add('hidden');
                 document.getElementById('generationSection').classList.remove('hidden');
 
-                let styleGuide = "--- STYLE GUIDE ---";
-                let hasCustomStyle = false;
-                for (const [category, selectionKey] of Object.entries(this.styleSelections)) {
-                    if (selectionKey !== 'automatic') {
-                        const selectedStyle = this.photographyStyles[category][selectionKey];
-                        if (selectedStyle) {
-                            styleGuide += `\n- ${category.charAt(0).toUpperCase() + category.slice(1)}: ${selectedStyle.prompt}`;
-                            hasCustomStyle = true;
+                if (this.mode === 'replace') {
+                    document.querySelector('#generationSection .progress-steps').style.display = 'none';
+                    document.querySelector('#generationSection .progress-bar').style.display = 'none';
+                    document.querySelector('#generationSection h2').textContent = 'Compositing your image...';
+                    document.getElementById('progressText').textContent = 'Please wait while the AI performs the product replacement.';
+
+                    const prompt = `You are an expert photorealistic compositor. You will be given two images. The first image is the reference scene which contains a product to be replaced. The second image is the new product to be placed into the scene.
+                    **Your task:** Replace the original product in the first image (the scene) with the new product from the second image to create an ultra photorealistic, 8k, high-detail image.
+                    **Crucial rules:**
+                    1.  **Preserve the Scene:** The background, lighting, shadows, reflections, and overall composition of the first image must be perfectly maintained. The final image must look like a professional DSLR photograph.
+                    2.  **Integrate the Product:** The new product must look like it was naturally part of the original photograph. Match the lighting, shadows, and focus of the scene perfectly.
+                    3.  **Do Not Alter the New Product:** The new product's label, packaging, and shape must remain 100% unchanged and in sharp focus.
+                    
+                    Brand context for the new product: ${this.brand}`;
+                    this.lastUsedPrompt = prompt;
+                    await this.generateReplacement(prompt);
+
+                } else {
+                     // Configure progress UI for style mode
+                    document.querySelector('#generationSection .progress-steps').style.display = 'flex';
+                    document.querySelector('#generationSection .progress-bar').style.display = 'block';
+                    document.querySelector('#generationSection h2').textContent = 'Crafting your K-Beauty content...';
+                    document.getElementById('progressText').textContent = 'Initializing AI systems...';
+
+                    let styleGuide = "--- STYLE GUIDE ---";
+                    let hasCustomStyle = false;
+                    for (const [category, selectionKey] of Object.entries(this.styleSelections)) {
+                        if (selectionKey !== 'automatic') {
+                            const selectedStyle = this.photographyStyles[category][selectionKey];
+                            if (selectedStyle) {
+                                styleGuide += `\n- ${category.charAt(0).toUpperCase() + category.slice(1)}: ${selectedStyle.prompt}`;
+                                hasCustomStyle = true;
+                            }
                         }
                     }
-                }
-                if (!hasCustomStyle) {
-                    styleGuide += "\n- The AI should automatically choose the best scene, composition, lighting, and mood for a premium K-Beauty product shot.";
-                }
-
-                let texturePromptPart = '';
-                if (this.selectedTexture && this.textureStyles[this.selectedTexture]) {
-                    const textureData = this.textureStyles[this.selectedTexture];
-                    texturePromptPart = ` --- TEXTURE & INGREDIENT ENHANCEMENT --- Add the following element or texture to the scene, inspired by '${textureData.name}': ${textureData.prompt}`;
-                }
-
-                let modelPromptPart = '';
-                if (this.customization.modelType !== 'none') {
-                    let description = '';
-                    switch (this.customization.modelType) {
-                        case 'hand_indian': description = "a South Asian Indian model's well-manicured hand"; break;
-                        case 'hand_korean': description = "an East Asian Korean model's well-manicured hand"; break;
-                        case 'indian_female': description = `a photorealistic South Asian Indian female model ${this.customization.modelAge ? `approximately ${this.customization.modelAge} years old` : ''}`; break;
-                        case 'indian_male': description = `a photorealistic South Asian Indian male model ${this.customization.modelAge ? `approximately ${this.customization.modelAge} years old` : ''}`; break;
-                        case 'korean_female': description = `a photorealistic East Asian Korean female model ${this.customization.modelAge ? `approximately ${this.customization.modelAge} years old` : ''}`; break;
-                        case 'korean_male': description = `a photorealistic East Asian Korean male model ${this.customization.modelAge ? `approximately ${this.customization.modelAge} years old` : ''}`; break;
-                    }
-                    if (description) {
-                       modelPromptPart = this.customization.modelType.startsWith('hand') ? ` The product is being held elegantly by ${description}.` : ` The scene features ${description}, interacting naturally with the product in a lifestyle setting.`;
-                    }
-                }
-
-                const benefitsInput = document.getElementById('productBenefitsInput').value.trim();
-                let benefitsOnImagePromptPart = '';
-                if (benefitsInput) {
-                    const color = document.getElementById('benefitColorSelect').value;
-                    const font = document.getElementById('benefitFontSelect').value;
-                    const size = document.getElementById('benefitFontSizeSelect').value;
-
-                    let styleInstructions = '';
-                    if (color !== 'automatic') styleInstructions += ` The text color must be ${color}.`;
-                    if (font !== 'automatic') styleInstructions += ` The font must be an ${font} style.`;
-                    if (size !== 'automatic') styleInstructions += ` The font size should be relatively ${size}.`;
-
-                    if (styleInstructions.trim() === '') {
-                        styleInstructions = ' The AI should choose the best font, color, and size for maximum impact and readability.';
+                    if (!hasCustomStyle) {
+                        styleGuide += "\n- The AI should automatically choose the best scene, composition, lighting, and mood for a premium K-Beauty product shot.";
                     }
 
-                    benefitsOnImagePromptPart = ` --- TEXT OVERLAY --- **Crucial instruction:** You must act as a graphic designer. Creatively and elegantly overlay the following benefits onto the image as clean, readable text: "${benefitsInput}".${styleInstructions} The text must be well-placed, 100% accurate, and look like a professional part of the advertisement.`;
-                }
+                    let texturePromptPart = '';
+                    if (this.selectedTexture && this.textureStyles[this.selectedTexture]) {
+                        const textureData = this.textureStyles[this.selectedTexture];
+                        texturePromptPart = ` --- TEXTURE & INGREDIENT ENHANCEMENT --- Add the following element or texture to the scene, inspired by '${textureData.name}': ${textureData.prompt}`;
+                    }
 
-                const basePrompt = `You are an expert product image compositor creating an ultra photorealistic, 8k, high-detail, professional product photograph with studio quality lighting. Your SOLE task is to take the user-provided product image and place it, completely unaltered, into a new, photorealistic scene. **CRITICAL COMMAND: The original product's packaging, logos, text, labels, colors, shape, and all visual details MUST be preserved with 100% fidelity. DO NOT regenerate, redraw, or modify the product in any way.**`;
-                const sceneDetails = `--- SCENE DETAILS --- Aspect Ratio: ${this.customization.format}.${modelPromptPart}`;
-                
-                const imagePrompt = `${basePrompt} ${sceneDetails} ${styleGuide} ${texturePromptPart} ${benefitsOnImagePromptPart}`;
-                this.lastUsedPrompt = imagePrompt;
-                await this.generateContent(imagePrompt);
+                    let modelPromptPart = '';
+                    if (this.customization.modelType !== 'none') {
+                        let description = '';
+                        switch (this.customization.modelType) {
+                            case 'hand_indian': description = "a South Asian Indian model's well-manicured hand"; break;
+                            case 'hand_korean': description = "an East Asian Korean model's well-manicured hand"; break;
+                            case 'indian_female': description = `a photorealistic South Asian Indian female model ${this.customization.modelAge ? `approximately ${this.customization.modelAge} years old` : ''}`; break;
+                            case 'indian_male': description = `a photorealistic South Asian Indian male model ${this.customization.modelAge ? `approximately ${this.customization.modelAge} years old` : ''}`; break;
+                            case 'korean_female': description = `a photorealistic East Asian Korean female model ${this.customization.modelAge ? `approximately ${this.customization.modelAge} years old` : ''}`; break;
+                            case 'korean_male': description = `a photorealistic East Asian Korean male model ${this.customization.modelAge ? `approximately ${this.customization.modelAge} years old` : ''}`; break;
+                        }
+                        if (description) {
+                           modelPromptPart = this.customization.modelType.startsWith('hand') ? ` The product is being held elegantly by ${description}.` : ` The scene features ${description}, interacting naturally with the product in a lifestyle setting.`;
+                        }
+                    }
+
+                    const benefitsInput = document.getElementById('productBenefitsInput').value.trim();
+                    let benefitsOnImagePromptPart = '';
+                    if (benefitsInput) {
+                        const color = document.getElementById('benefitColorSelect').value;
+                        const font = document.getElementById('benefitFontSelect').value;
+                        const size = document.getElementById('benefitFontSizeSelect').value;
+
+                        let styleInstructions = '';
+                        if (color !== 'automatic') styleInstructions += ` The text color must be ${color}.`;
+                        if (font !== 'automatic') styleInstructions += ` The font must be an ${font} style.`;
+                        if (size !== 'automatic') styleInstructions += ` The font size should be relatively ${size}.`;
+
+                        if (styleInstructions.trim() === '') {
+                            styleInstructions = ' The AI should choose the best font, color, and size for maximum impact and readability.';
+                        }
+
+                        benefitsOnImagePromptPart = ` --- TEXT OVERLAY --- **Crucial instruction:** You must act as a graphic designer. Creatively and elegantly overlay the following benefits onto the image as clean, readable text: "${benefitsInput}".${styleInstructions} The text must be well-placed, 100% accurate, and look like a professional part of the advertisement.`;
+                    }
+
+                    const basePrompt = `You are an expert product image compositor creating an ultra photorealistic, 8k, high-detail, professional product photograph with studio quality lighting. Your SOLE task is to take the user-provided product image and place it, completely unaltered, into a new, photorealistic scene. **CRITICAL COMMAND: The original product's packaging, logos, text, labels, colors, shape, and all visual details MUST be preserved with 100% fidelity. DO NOT regenerate, redraw, or modify the product in any way.**`;
+                    const sceneDetails = `--- SCENE DETAILS --- Aspect Ratio: ${this.customization.format}.${modelPromptPart}`;
+                    
+                    const imagePrompt = `${basePrompt} ${sceneDetails} ${styleGuide} ${texturePromptPart} ${benefitsOnImagePromptPart}`;
+                    this.lastUsedPrompt = imagePrompt;
+                    await this.generateContent(imagePrompt);
+                }
             }
+
+            async generateReplacement(prompt) {
+                const imageData = await this.getSelectedImageAsBase64();
+                if (!imageData) {
+                     document.getElementById('generationSection').classList.add('hidden');
+                     document.getElementById('uploadSection').classList.remove('hidden');
+                    return;
+                }
+
+                try {
+                    const { base64ImageData, mimeType } = imageData;
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent?key=${this.apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{
+                                parts: [
+                                    { text: prompt },
+                                    { inlineData: { mimeType: 'image/jpeg', data: this.refImg } },
+                                    { inlineData: { mimeType: mimeType, data: base64ImageData } }
+                                ]
+                            }],
+                            generationConfig: { responseModalities: ['IMAGE'] }
+                        })
+                    });
+                    
+                    if (!response.ok) {
+                        const errorBody = await response.json();
+                        console.error("Replacement API Error:", errorBody);
+                        throw new Error(`Replacement generation failed: ${response.statusText}`);
+                    }
+
+                    const result = await response.json();
+                    const generatedBase64 = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+
+                    if (generatedBase64) {
+                        this.generatedImageUrl = `data:image/png;base64,${generatedBase64}`;
+                        document.getElementById('generatedPreview').innerHTML = `<img src="${this.generatedImageUrl}" style="width:100%;height:100%;object-fit:contain;">`;
+                        document.getElementById('generatedCaption').value = `Experience the best of ${this.brand} beauty ✨`;
+                        document.getElementById('generatedHashtags').value = `#${this.brand} #Skincare #KBeauty`;
+                        this.showResults();
+                    } else {
+                       throw new Error('No image data returned from replacement API.');
+                    }
+                } catch (error) {
+                    console.error('Replacement Generation Error:', error);
+                    this.showNotification(error.message || 'Generation failed', 'error');
+                    document.getElementById('generationSection').classList.add('hidden');
+                    document.getElementById('uploadSection').classList.remove('hidden');
+                }
+            }
+
 
             async regenerateImage() {
                 const regenerateBtn = document.getElementById('regenerateBtn');
@@ -1879,9 +2028,6 @@
                 }
             }
 
-            // ==========================================================
-            // CORE AI FUNCTIONALITY - UNCHANGED
-            // ==========================================================
             async generateImageFromPrompt(prompt) {
                  const imageData = await this.getSelectedImageAsBase64();
                  if (!imageData) return;
@@ -1988,9 +2134,6 @@
                     this.resetAppToStyleSelection();
                 }
             }
-            // ==========================================================
-            // END OF CORE AI FUNCTIONALITY
-            // ==========================================================
 
             showResults() {
                 document.getElementById('generationSection').classList.add('hidden');
@@ -2053,6 +2196,12 @@
                 document.getElementById('uploadSection').classList.remove('hidden');
                 ['styleSection', 'generationSection', 'resultsSection'].forEach(id => document.getElementById(id).classList.add('hidden'));
                 
+                // Reset progress UI to its default state for style presets
+                document.querySelector('#generationSection .progress-steps').style.display = 'flex';
+                document.querySelector('#generationSection .progress-bar').style.display = 'block';
+                document.querySelector('#generationSection h2').textContent = 'Crafting your K-Beauty content...';
+
+
                 document.getElementById('uploadedImages').style.display = 'none';
                 document.querySelectorAll('.texture-card').forEach(c => c.classList.remove('selected'));
                 document.getElementById('imagesGrid').innerHTML = '';
@@ -2140,138 +2289,8 @@
         document.addEventListener('DOMContentLoaded', () => {
             const app = new TheFaceShopAI();
             app.init();
-
-            // SIMPLE BRAND AND REPLACEMENT ADDITIONS
-            app.brand = 'thefaceshop';
-            app.mode = 'style';
-            app.refImg = null;
-
-            // Brand selector
-            const brandSel = document.getElementById('brandSel');
-            if (brandSel) {
-                brandSel.addEventListener('change', (e) => {
-                    app.brand = e.target.value;
-                });
-            }
-
-            // Mode buttons
-            const styleBtn = document.getElementById('styleBtn');
-            const replaceBtn = document.getElementById('replaceBtn');
-            const refUpload = document.getElementById('refUpload');
-
-            if (styleBtn && replaceBtn && refUpload) {
-                styleBtn.addEventListener('click', () => {
-                    app.mode = 'style';
-                    styleBtn.classList.add('active');
-                    replaceBtn.classList.remove('active');
-                    refUpload.classList.remove('show');
-                });
-
-                replaceBtn.addEventListener('click', () => {
-                    app.mode = 'replace';
-                    replaceBtn.classList.add('active');
-                    styleBtn.classList.remove('active');
-                    refUpload.classList.add('show');
-                });
-            }
-
-            // Reference upload
-            const refDrop = document.getElementById('refDrop');
-            const refFile = document.getElementById('refFile');
-            if (refDrop && refFile) {
-                refDrop.addEventListener('click', () => refFile.click());
-                refFile.addEventListener('change', (e) => {
-                    if (e.target.files[0]) {
-                        const reader = new FileReader();
-                        reader.onload = (event) => {
-                            app.refImg = event.target.result.split(',')[1];
-                            document.getElementById('refImg').src = event.target.result;
-                            document.getElementById('refPrev').style.display = 'block';
-                        };
-                        reader.readAsDataURL(e.target.files[0]);
-                    }
-                });
-            }
-
-            // Override startGeneration
-            const origStart = app.startGeneration.bind(app);
-            app.startGeneration = async function() {
-                if (this.mode === 'replace' && !this.refImg) {
-                    this.showNotification('Upload reference image first', 'error');
-                    return;
-                }
-
-                if (this.mode === 'replace') {
-                    const prompt = `You are an expert photorealistic compositor. You will be given two images. The first image is the reference scene which contains a product to be replaced. The second image is the new product to be placed into the scene.
-                    **Your task:** Replace the original product in the first image (the scene) with the new product from the second image to create an ultra photorealistic, 8k, high-detail image.
-                    **Crucial rules:**
-                    1.  **Preserve the Scene:** The background, lighting, shadows, reflections, and overall composition of the first image must be perfectly maintained. The final image must look like a professional DSLR photograph.
-                    2.  **Integrate the Product:** The new product must look like it was naturally part of the original photograph. Match the lighting, shadows, and focus of the scene perfectly.
-                    3.  **Do Not Alter the New Product:** The new product's label, packaging, and shape must remain 100% unchanged and in sharp focus.
-                    
-                    Brand context for the new product: ${this.brand}`;
-                    this.lastUsedPrompt = prompt;
-                    await this.generateReplacement(prompt);
-                } else {
-                    await origStart();
-                }
-            };
-
-            // Add replacement generation
-            app.generateReplacement = async function(prompt) {
-                document.getElementById('styleSection').classList.add('hidden');
-                document.getElementById('generationSection').classList.remove('hidden');
-                document.getElementById('uploadSection').classList.add('hidden');
-
-                const imageData = await this.getSelectedImageAsBase64();
-                if (!imageData) {
-                    this.resetAppToStyleSelection();
-                    return;
-                }
-
-                try {
-                    const { base64ImageData, mimeType } = imageData;
-                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent?key=${this.apiKey}`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            contents: [{
-                                parts: [
-                                    { text: prompt },
-                                    { inlineData: { mimeType: 'image/jpeg', data: this.refImg } },
-                                    { inlineData: { mimeType: mimeType, data: base64ImageData } }
-                                ]
-                            }],
-                            generationConfig: { responseModalities: ['IMAGE'] }
-                        })
-                    });
-                    
-                    if (!response.ok) {
-                        const errorBody = await response.json();
-                        console.error("Replacement API Error:", errorBody);
-                        throw new Error(`Replacement generation failed: ${response.statusText}`);
-                    }
-
-                    const result = await response.json();
-                    const generatedBase64 = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
-
-                    if (generatedBase64) {
-                        this.generatedImageUrl = `data:image/png;base64,${generatedBase64}`;
-                        document.getElementById('generatedPreview').innerHTML = `<img src="${this.generatedImageUrl}" style="width:100%;height:100%;object-fit:contain;">`;
-                        document.getElementById('generatedCaption').value = `Experience the best of ${this.brand} beauty ✨`;
-                        document.getElementById('generatedHashtags').value = `#${this.brand} #Skincare #KBeauty`;
-                        this.showResults();
-                    } else {
-                       throw new Error('No image data returned from replacement API.');
-                    }
-                } catch (error) {
-                    console.error('Replacement Generation Error:', error);
-                    this.showNotification(error.message || 'Generation failed', 'error');
-                    document.getElementById('generationSection').classList.add('hidden');
-                    document.getElementById('uploadSection').classList.remove('hidden');
-                }
-            };
         });
     </script>
 </body>
 </html>
+
