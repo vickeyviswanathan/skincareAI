@@ -1957,7 +1957,8 @@
                         ...productParts
                     ];
 
-                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent?key=${this.apiKey}`;
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image-preview:generateContent?key=${this.apiKey}`;
+
                     const payload = {
                         contents: [{ parts: allParts }],
                         generationConfig: { responseModalities: ['IMAGE'] }
@@ -2067,7 +2068,8 @@
                            inlineData: { mimeType: imageData.mimeType, data: imageData.base64ImageData }
                       }));
 
-                      const imageApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent?key=${this.apiKey}`;
+                     const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image-preview:generateContent?key=${this.apiKey}`;
+
                       const payload = {
                            contents: [{ parts: [{ text: prompt }, ...imageParts] }],
                            generationConfig: { responseModalities: ['IMAGE'] },
@@ -2132,7 +2134,7 @@
                         
                         const textPrompt = `You are a social media manager for The Face Shop. Create a short, engaging marketing caption and a list of relevant hashtags for a K-Beauty product. Return the response as a valid JSON object with two keys: "caption" and "hashtags". The hashtags should be a single string.`;
                         
-                        const textApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${this.apiKey}`;
+                       const textApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${this.apiKey}`;
                         const textPayload = {
                             contents: [{ parts: [{ text: textPrompt }] }],
                             generationConfig: { responseMimeType: "application/json" }
@@ -2434,4 +2436,3 @@
     </script>
 </body>
 </html>
-
