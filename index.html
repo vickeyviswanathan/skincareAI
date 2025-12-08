@@ -2072,10 +2072,10 @@
 
                       const payload = {
                            contents: [{ parts: [{ text: prompt }, ...imageParts] }],
-                           generationConfig: { responseModalities: ['IMAGE'] },
+                          generationConfig: { responseModalities: ['Image'] },
                       };
                       
-                      const result = await this.generateWithBackoff(imageApiUrl, payload);
+                      const result = await this.generateWithBackoff(apiUrl, payload);
                       
                       const generatedBase64 = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
                       if (!generatedBase64) {
